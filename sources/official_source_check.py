@@ -255,6 +255,14 @@ def build_signature(html, base_url):
         text,
     ).strip()
 
+    # A successful HTTP response is not necessarily usable page content.
+    # Reject empty/script-only responses instead of storing a stable empty
+    # signature that would make the source appear healthy indefinitely.
+    if not links and not text:
+        raise ValueError(
+            "Page returned no usable text or content links"
+        )
+
     signature_text = (
         "\n".join(links)
         + "\n"

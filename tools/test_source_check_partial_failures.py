@@ -93,6 +93,39 @@ class TestSourceCheckPartialFailures(unittest.TestCase):
             old_signature,
         )
 
+    def test_empty_page_response_is_failure_and_preserves_previous_signature(self):
+        site = {
+            "name": "Empty Response Site",
+            "url": "https://example.test/empty",
+        }
+        old_signature = "known-good-signature"
+        seen = {
+            site["name"]: {
+                "url": site["url"],
+                "signature": old_signature,
+                "method": "page",
+            },
+        }
+        empty_html = (
+            "<html><head><script>window.placeholder = true;</script></head>"
+            "<body></body></html>"
+        )
+
+        with patch.object(
+            official_source_check, "SOURCE_CHECK_SITES", [site]
+        ), patch.object(
+            official_source_check, "get_page", return_value=empty_html
+        ):
+            items, new_seen = official_source_check.get_items(seen)
+
+        self.assertEqual(official_source_check.LAST_RUN_SUMMARY["checked"], 0)
+        self.assertEqual(official_source_check.LAST_RUN_SUMMARY["failed"], 1)
+        self.assertEqual(items, [])
+        self.assertEqual(
+            new_seen[site["name"]]["signature"],
+            old_signature,
+        )
+
     def test_manual_only_sites_are_skipped_and_counted_separately(self):
         sites = [
             {
