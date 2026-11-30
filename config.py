@@ -181,6 +181,9 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["プラグイン"],
         "language": "英語・ロシア語",
         "site_type": "プラグイン配布サイト",
+        "reference_only": True,
+        "monitoring_enabled": False,
+        "monitoring_note": "GitHub Actionsからの接続が断続的にタイムアウトするため、自動監視を停止して手動確認用の参考サイトとして保持",
     },
     {
         "name": "Blue Coral Games",

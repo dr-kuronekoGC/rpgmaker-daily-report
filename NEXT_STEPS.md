@@ -1,3 +1,12 @@
+## 次の作業（2026-11-30 JST・Source Checkの手動確認対象整理）
+
+1. PR `fix/kagedesu-reference-only-20261130` の差分・CIを確認する。KageDesu Workshopは `reference_only=true`／`monitoring_enabled=false` とし、Slackの「素材・プラグイン関連サイト一覧」に残す。マージはユーザーの明示許可を待つ。
+2. マージ後の次回通常scheduled Daily Reportで、KageDesuがSource Checkの監視対象数から除外され、manual_onlyに計上され、参考サイト一覧に表示されることを確認する。手動Daily Reportは起動しない。
+3. その後、DK Pluginsも同じ接続障害の証拠に基づき、独立した変更として手動確認用参考サイトへ移す。KageDesuと同時に変更しない。
+4. 自動監視の再開は、通常scheduled runで3回連続して取得成功を確認できた場合に限り再検討する。アクセス制限・ネットワーク制約の回避、timeout延長だけによる見かけ上の改善は行わない。
+
+---
+
 ## 次の作業（2026-11-25 JST・Redditマージ後）
 
 1. 次回の通常scheduled Daily Reportで、Redditが収集対象・Source Health集計から除外されたことを確認する。手動実行は行わない。

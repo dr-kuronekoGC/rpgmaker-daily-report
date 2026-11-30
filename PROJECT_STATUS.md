@@ -1,3 +1,14 @@
+## 最新確認（2026-11-30 JST・KageDesu Workshopを手動確認用参考サイトへ移行）
+
+- main基準：`103675b3d3d56a23588bb9121180a36f1ac8a414`。PR #166でKageDesuの公開RSS fallbackを追加済みだが、通常Daily Report Run #275（2026-11-30 11:43 JST）ではトップページ・RSSともConnectTimeout。1回再試行後も取得できなかった。
+- 直近の接続診断では、KageDesuとDK Pluginsの両方でDNS解決は成功する一方、複数のGitHub Actions実行環境・リージョンからTCP接続がタイムアウト。11月29日の通常Run #273ではSource Check 9/9成功しており、恒久的な閉鎖や常時拒否ではなく断続的な到達性問題と判断する。
+- Source Checkは個別素材の自動収集ではなく、登録サイトのページ変化を検知する機能。KageDesuは公開RSS fallbackを設定しても通常実行で安定取得できず、監視対象として残すメリットより失敗ノイズの方が大きい。
+- PR `fix/kagedesu-reference-only-20261130` でKageDesuを `reference_only=true`／`monitoring_enabled=false` に変更し、Slackの「素材・プラグイン関連サイト一覧」に手動確認用リンクとして残す。公開RSS URLは将来の再評価用に保持する。
+- この変更はサイト自体を閉鎖扱いせず、URL・既存データ・seen状態は削除しない。Daily Reportの手動実行、Slack通知、seen／pending／Archive／PRE／Notionの変更は行っていない。PR CIと次回scheduled runでの表示確認は未完了。
+- 次の対象はDK Plugins。KageDesuのPRを先にCI確認し、その後に独立した小さな変更として判断する。マージはユーザーの明示許可待ち。
+
+---
+
 ## 最新確認（2026-11-25 JST・Reddit RSS停止PRマージ後）
 
 - PR [#163](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/163) をSquash merge。merge commit: `970f2b07dddd25242feaffd428bb5e448c1f9ac0`。

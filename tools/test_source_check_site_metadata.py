@@ -49,6 +49,18 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
             "https://kdworkshop.net/feed/",
         )
 
+    def test_kagedesu_is_reference_only_and_keeps_public_feed_url(self):
+        site = next(
+            site for site in SOURCE_CHECK_SITES
+            if site.get("name") == "KageDesu Workshop"
+        )
+        self.assertTrue(site.get("reference_only"))
+        self.assertIs(site.get("monitoring_enabled"), False)
+        self.assertEqual(
+            site.get("alternate_feed_url"),
+            "https://kdworkshop.net/feed/",
+        )
+
     def test_new_rpg_project_has_public_feed_fallback(self):
         site = next(
             site for site in SOURCE_CHECK_SITES
@@ -63,6 +75,7 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
         manual_only_names = {
             "Maker Devs",
             "RPG Refuge（2D素材フォーラム）",
+            "KageDesu Workshop",
             "New RPG Project",
         }
         for site in SOURCE_CHECK_SITES:
@@ -99,6 +112,7 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
         self.assertIn("主な言語：", output)
         self.assertIn("サイト種別：", output)
         self.assertIn("GameDevMarket", output)
+        self.assertIn("KageDesu Workshop", output)
         self.assertIn("Maker Devs", output)
         self.assertIn("RPG Refuge", output)
         self.assertIn("New RPG Project", output)
