@@ -1,3 +1,14 @@
+## 2026-11-30：断続的に到達不能な個人プラグインサイトの扱い
+
+- Source Checkはサイトのページ変化を検知する機能であり、個々のプラグインや素材を自動抽出するcollectorとは区別する。
+- GitHub Actionsからの接続が複数回・複数リージョンでTCP timeoutとなり、通常scheduled runでも再発するサイトは、自動監視を続けるより手動確認用参考サイトとして残すことを優先する。
+- `reference_only=true` と `monitoring_enabled=false` を併用し、Slackの「素材・プラグイン関連サイト一覧」にリンク・対象分野・言語・サイト種別を残す。サイト状態は閉鎖扱いにせず、URL・既存データ・seen状態を削除しない。
+- 公開RSS/APIが存在する場合も、Actionsの通常実行で安定取得できることを確認できなければ、自動監視の継続根拠とはしない。公開フィードURLは再評価のため保持してよい。
+- 自動監視の再開は通常scheduled runで3回連続して取得成功を確認してから検討する。接続障害を回避するためのproxy、Cookie、偽装User-Agent等は使わない。
+- 対象サイトは一件ずつ変更・テストし、次のサイトへ進む前にPRのCIと差分を確認する。マージ・手動Daily Report実行はユーザーの明示許可を必要とする。
+
+---
+
 ## 2026-11-25：Reddit RSS停止PRマージ後の確認方針
 
 - PR #163をSquash merge（commit `970f2b07dddd25242feaffd428bb5e448c1f9ac0`）。SITE-00008はactiveを維持しつつ、collection/source_check/discoveryをfalse、定期収集registryからcollectorを除外する。
