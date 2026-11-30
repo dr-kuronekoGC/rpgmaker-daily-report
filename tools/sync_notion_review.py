@@ -153,6 +153,13 @@ def sync_state(queue: dict, notion_pages: list[dict], now: str | None = None) ->
 
     for item in ledger_items:
         pre_id = item["pre_id"]
+        # Backfill legacy PREs resolved by Notion alone, even if their page
+        # needs to be recreated. Queue completion is not a classification label.
+        if (item.get("status") == RESOLVED
+                and item.get("decision") == "reviewed_in_notion"
+                and not item.get("classification_review_status")):
+            item["classification_review_status"] = "notion_checked_only"
+
         notion_page = notion_by_id.get(pre_id)
         if item.get("status") not in (OPEN, RESOLVED):
             continue
@@ -165,13 +172,6 @@ def sync_state(queue: dict, notion_pages: list[dict], now: str | None = None) ->
             if initial_status == REVIEWED:
                 marked_done_in_notion.append(pre_id)
             continue
-
-        # Backfill legacy PREs resolved by Notion alone. Queue completion
-        # is not a classification label.
-        if (item.get("status") == RESOLVED
-                and item.get("decision") == "reviewed_in_notion"
-                and not item.get("classification_review_status")):
-            item["classification_review_status"] = "notion_checked_only"
 
         props = notion_page.get("properties", {})
         notion_status = select_value(props.get("確認状態", {}))
