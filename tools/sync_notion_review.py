@@ -2,7 +2,9 @@
 """Synchronize the RPG Maker PRE review ledger with a Notion database.
 
 GitHub's classification_review.json remains the durable record. Marking a row
-"済" in Notion resolves an open PRE as reviewed; an existing GitHub decision
+"済" in Notion resolves the PRE queue item, but does not establish a human
+classification decision. The ledger records this as
+classification_review_status="notion_checked_only". An existing human decision
 is never overwritten. Resolved rows remain in Notion but are hidden by the
 "未確認一覧" view.
 """
@@ -164,6 +166,13 @@ def sync_state(queue: dict, notion_pages: list[dict], now: str | None = None) ->
                 marked_done_in_notion.append(pre_id)
             continue
 
+        # Backfill legacy PREs resolved by Notion alone. Queue completion
+        # is not a classification label.
+        if (item.get("status") == RESOLVED
+                and item.get("decision") == "reviewed_in_notion"
+                and not item.get("classification_review_status")):
+            item["classification_review_status"] = "notion_checked_only"
+
         props = notion_page.get("properties", {})
         notion_status = select_value(props.get("確認状態", {}))
         notion_url = url_value(props.get("URL", {}))
@@ -172,6 +181,7 @@ def sync_state(queue: dict, notion_pages: list[dict], now: str | None = None) ->
         if item.get("status") == OPEN and notion_status == REVIEWED:
             item["status"] = RESOLVED
             item["decision"] = item.get("decision") or "reviewed_in_notion"
+            item["classification_review_status"] = item.get("classification_review_status") or "notion_checked_only"
             item["resolved_at"] = item.get("resolved_at") or timestamp
             item["review_note"] = item.get("review_note") or (
                 "Notionの確認状態を「済」に変更。詳細な分類判断は別途記録されていない。"
