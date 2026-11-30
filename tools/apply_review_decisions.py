@@ -78,7 +78,10 @@ def validate_decisions(payload, queue):
                 # scheduled collection run.
                 normalized.append({
                     "pre_id": pre_id, "decision": decision.strip(),
-                    "note": note.strip(), "action": "already_applied",
+                    "note": note.strip(),
+                    "action": ("backfill_classification_status"
+                              if not current.get("classification_review_status")
+                              else "already_applied"),
                     "note_matches": same_note,
                 })
                 continue
@@ -101,13 +104,19 @@ def apply_decisions(queue, payload, resolved_at=None):
     updated_by_id = {item["pre_id"]: item for item in updated["items"]}
     timestamp = resolved_at or datetime.now(JST).isoformat(timespec="seconds")
     applied = []
+    classification_status_backfilled = []
 
     for entry in normalized:
+        item = updated_by_id[entry["pre_id"]]
         if entry["action"] == "already_applied":
             continue
-        item = updated_by_id[entry["pre_id"]]
+        if entry["action"] == "backfill_classification_status":
+            item["classification_review_status"] = "human_decision_recorded"
+            classification_status_backfilled.append(entry["pre_id"])
+            continue
         item["status"] = "resolved"
         item["decision"] = entry["decision"]
+        item["classification_review_status"] = "human_decision_recorded"
         item["resolved_at"] = timestamp
         item["review_note"] = entry["note"] or None
         applied.append(entry["pre_id"])
@@ -116,6 +125,7 @@ def apply_decisions(queue, payload, resolved_at=None):
         "requested": len(normalized),
         "applied": len(applied),
         "already_applied": sum(e["action"] == "already_applied" for e in normalized),
+        "classification_status_backfilled": classification_status_backfilled,
         "resolved_pre_ids": applied,
     }
 
@@ -162,11 +172,16 @@ def main():
     if summary["resolved_pre_ids"]:
         print("[Review decisions] PRE IDs:", ", ".join(summary["resolved_pre_ids"]))
 
+    if summary["classification_status_backfilled"]:
+        print("[Review decisions] Classification status backfill:",
+              ", ".join(summary["classification_status_backfilled"]))
+
     if not args.apply:
         print("[Review decisions] DRY RUN: ledger was not changed. Re-run with --apply to save.")
         return
 
-    write_json_atomic(args.ledger, updated)
+    if summary["applied"] or summary["classification_status_backfilled"]:
+        write_json_atomic(args.ledger, updated)
     print(f"[Review decisions] Updated ledger: {args.ledger}")
 
 
