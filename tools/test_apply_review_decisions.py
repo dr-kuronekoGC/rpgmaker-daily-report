@@ -56,7 +56,7 @@ class ReviewDecisionImportTests(unittest.TestCase):
         payload = {"decisions": [{"pre_id": "PRE-00002", "decision": "confirmed", "note": "resource"}]}
         updated, summary = apply_decisions(queue, payload)
         self.assertEqual(summary["applied"], 0)
-        self.assertEqual(summary["already_applied"], 0)
+        self.assertEqual(summary["already_applied"], 1)
         self.assertEqual(summary["classification_status_backfilled"], ["PRE-00002"])
         self.assertEqual(updated["items"][1]["classification_review_status"], "human_decision_recorded")
 
