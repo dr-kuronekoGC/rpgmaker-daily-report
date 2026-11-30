@@ -1,3 +1,13 @@
+## 最新変更（2026-11-30 JST・PRE確認と分類判定の状態分離）
+
+- PRE台帳に `classification_review_status` を導入。Notion「済」でPRE確認キューを解決しただけの場合は `notion_checked_only`、`review_decisions.json` に基づく人手判定を適用した場合は `human_decision_recorded` と記録する。
+- Notion Syncは既存の `decision=reviewed_in_notion` で状態フィールドがない項目を安全に補完する。人手判定のdecisionをNotion確認で上書きしない。
+- 人手判定取込は同じdecisionを再適用しない既存の冪等性を維持しつつ、状態フィールド欠落だけを補完する。
+- 精度評価では `human_decision_recorded` のみを確定ラベルとする。Notion確認のみは分類正解ではなく、未評価扱い。
+- テストを追加・更新。PRでCIを確認する。mainへのマージ、Actions手動実行、Daily Report、Slack通知は行っていない。
+
+---
+
 ## 最新確認（2026-11-25 JST・Reddit RSS停止PRマージ後）
 
 - PR [#163](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/163) をSquash merge。merge commit: `970f2b07dddd25242feaffd428bb5e448c1f9ac0`。
