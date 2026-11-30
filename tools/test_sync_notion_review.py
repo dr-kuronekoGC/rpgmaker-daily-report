@@ -36,6 +36,7 @@ class SyncStateTests(unittest.TestCase):
         item = next(x for x in updated["items"] if x["pre_id"] == "PRE-00001")
         self.assertEqual(item["status"], "resolved")
         self.assertEqual(item["decision"], "reviewed_in_notion")
+        self.assertEqual(item["classification_review_status"], "notion_checked_only")
         self.assertEqual(item["resolved_at"], "2026-10-18T12:00:00+09:00")
         self.assertEqual(summary["resolved_from_notion"], ["PRE-00001"])
         self.assertEqual(next(x for x in page_updates if x[0] == "page-PRE-00002")[1]["確認状態"]["select"]["name"], REVIEWED)
