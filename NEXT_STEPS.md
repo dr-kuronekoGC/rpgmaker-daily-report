@@ -1,3 +1,12 @@
+## 次の確認（2026-11-30 JST・PRE分類確認状態の分離）
+
+1. PRの差分とCIを確認し、Notion確認のみのPREが `notion_checked_only`、人手判定取込が `human_decision_recorded` になるテストを確認する。
+2. PRマージ後、次回の通常scheduled Notion Sync／人手判定取込で既存resolved項目の状態フィールドが冪等に補完されるか確認する。手動Actionsは起動しない。
+3. 精度監査では `human_decision_recorded` の項目だけを比較ラベルに用い、Notion「済」のみの項目は未評価とする。
+4. PRのマージはユーザーの明示許可を待つ。Archive、Notion分類値、Slack、Daily Reportの手動実行は変更・起動しない。
+
+---
+
 ## 次の作業（2026-11-25 JST・Redditマージ後）
 
 1. 次回の通常scheduled Daily Reportで、Redditが収集対象・Source Health集計から除外されたことを確認する。手動実行は行わない。
