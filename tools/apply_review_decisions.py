@@ -124,7 +124,7 @@ def apply_decisions(queue, payload, resolved_at=None):
     return updated, {
         "requested": len(normalized),
         "applied": len(applied),
-        "already_applied": sum(e["action"] == "already_applied" for e in normalized),
+        "already_applied": sum(e["action"] in ("already_applied", "backfill_classification_status") for e in normalized),
         "classification_status_backfilled": classification_status_backfilled,
         "resolved_pre_ids": applied,
     }
