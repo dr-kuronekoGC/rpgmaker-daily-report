@@ -1,9 +1,8 @@
 ## 次の作業（2026-11-30 JST・自動収集可否表示）
 
-1. `feat/reference-site-collection-indicator-20261130` の差分とClassification Audit／unittest CIを確認する。
-2. Slackの参考サイト一覧で「自動収集：○／×」が表示され、○と×の意味がSource Checkと混同されないことを確認する。現在のreference_onlyサイトはすべて×。
-3. PRマージ後、次回通常scheduled Daily Reportで表示を確認する。手動Daily Reportは起動しない。
-4. DK Pluginsは独立した次の変更として、手動確認用参考サイトへ移す案を検討する。KageDesuと同じく個別PRにする。
+1. PR [#171](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/171) の差分・CI結果は確認済み。Classification Audit Run #337とCanonical Item model tests Run #8はsuccess。マージはユーザーの明示許可を待つ。
+2. PR #171マージ後、次回通常scheduled Daily Reportで参考サイト一覧に「自動収集：○／×」が表示されることを確認する。手動Daily Reportは起動しない。
+3. DK Pluginsは独立した次の変更として、手動確認用参考サイトへ移す案を検討する。KageDesuと同じく個別PRにする。
 
 ---
 
