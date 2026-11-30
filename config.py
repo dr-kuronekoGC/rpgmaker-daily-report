@@ -181,8 +181,8 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["プラグイン"],
         "language": "英語・ロシア語",
         "site_type": "プラグイン配布サイト",
-        "reference_only": True
-        "automatic_collection": False,,
+        "reference_only": True,
+        "automatic_collection": False,
         "monitoring_enabled": False,
         "monitoring_note": "GitHub Actionsからの接続が断続的にタイムアウトするため、自動監視を停止して手動確認用の参考サイトとして保持",
     },
@@ -227,8 +227,8 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["グラフィック素材"],
         "language": "英語（サイト表示は英語のみ）",
         "site_type": "マーケットプレイス",
-        "reference_only": True
-        "automatic_collection": False,,
+        "reference_only": True,
+        "automatic_collection": False,
     },
     {
         "name": "Maker Devs",
@@ -236,8 +236,8 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["プラグイン"],
         "language": "英語中心（掲載プラグインにより異なる）",
         "site_type": "プラグイン一覧",
-        "reference_only": True
-        "automatic_collection": False,,
+        "reference_only": True,
+        "automatic_collection": False,
         "monitoring_enabled": False,
         "monitoring_note": "GitHub Actionsからページ／公開フィードへアクセスできず、自動監視を保留中",
     },
@@ -248,8 +248,8 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["グラフィック素材"],
         "language": "英語中心（投稿者により多言語）",
         "site_type": "掲示板・コミュニティ",
-        "reference_only": True
-        "automatic_collection": False,,
+        "reference_only": True,
+        "automatic_collection": False,
         "monitoring_enabled": False,
         "monitoring_note": "GitHub Actionsからページ／公開フィードへアクセスできず、自動監視を保留中",
     },
@@ -260,8 +260,8 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["プラグイン", "開発ツール"],
         "language": "日本語",
         "site_type": "個人サイト・プラグイン配布",
-        "reference_only": True
-        "automatic_collection": False,,
+        "reference_only": True,
+        "automatic_collection": False,
         "monitoring_enabled": False,
         "monitoring_note": "GitHub Actionsからページ／公開フィードへアクセスできず、自動監視を保留中",
     },
