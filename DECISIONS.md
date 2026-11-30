@@ -1,3 +1,14 @@
+## PRE確認完了と分類判定の区別（2026-11-30）
+
+- PRE台帳の `status=resolved` は、確認キュー上の作業が完了したことを示す。素材／プラグイン／対象外などの分類判断が人手で確定したことを必ずしも意味しない。
+- Notionの「済」はPREの確認作業を完了した合図として扱う。詳細な分類判断を記録していない場合、GitHub台帳の `classification_review_status=notion_checked_only` とし、精度評価では人手ラベルとして数えない。
+- `review_decisions.json` に明示された人手判定を台帳へ適用した場合は、`classification_review_status=human_decision_recorded` とする。既存の同一判定は上書きせず、状態フィールドが欠けている場合だけ安全に補完する。
+- 既存の分類フィールド `classification_status`（自動分類の確認要否）と、PREキューの `status` は別軸であり、今回の新フィールドはその両者を置き換えない。
+- この記録状態を分類精度の比較に使う際は、`human_decision_recorded` のみを人手正解ラベルとして扱う。Notion確認のみ、未記録、旧データの由来不明は未評価とする。
+- PRE-00549〜00552の既存判定は重複登録しない。Archive、Notionの分類内容、Slack、収集済みデータはこの変更で書き換えない。
+
+---
+
 ## 2026-11-25：Reddit RSS停止PRマージ後の確認方針
 
 - PR #163をSquash merge（commit `970f2b07dddd25242feaffd428bb5e448c1f9ac0`）。SITE-00008はactiveを維持しつつ、collection/source_check/discoveryをfalse、定期収集registryからcollectorを除外する。
