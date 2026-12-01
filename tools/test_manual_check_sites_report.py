@@ -18,6 +18,7 @@ class TestManualCheckSitesReport(unittest.TestCase):
                 "language": "英語",
                 "site_type": "掲示板・コミュニティ",
                 "reference_only": True,
+                "automatic_collection": False,
             },
             {
                 "name": "Not Listed",
@@ -34,10 +35,22 @@ class TestManualCheckSitesReport(unittest.TestCase):
         self.assertIn("【📚 素材・プラグイン関連サイト一覧】", text)
         self.assertIn("<https://example.test/forum|Example Forum>", text)
         self.assertIn("対象：グラフィック素材・サウンド素材", text)
+        self.assertIn("自動収集：×", text)
+        self.assertIn("○＝自動収集対象、×＝手動確認", text)
         self.assertIn("主な言語：英語", text)
         self.assertIn("サイト種別：掲示板・コミュニティ", text)
         self.assertNotIn("Not Listed", text)
         self.assertIn("ページ変化を検知できたサイト", text)
+
+    def test_automatic_collection_indicator_supports_yes_and_no(self):
+        self.assertIn(
+            "自動収集：○",
+            format_source_check_metadata({"automatic_collection": True}),
+        )
+        self.assertIn(
+            "自動収集：×",
+            format_source_check_metadata({"automatic_collection": False}),
+        )
 
     def test_page_change_metadata_can_be_formatted(self):
         text = format_source_check_metadata({

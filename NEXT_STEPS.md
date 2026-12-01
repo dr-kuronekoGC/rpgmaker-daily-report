@@ -1,3 +1,11 @@
+## 次の作業（2026-11-30 JST・自動収集可否表示）
+
+1. PR [#171](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/171) の差分・CI結果は確認済み。Classification Audit Run #337とCanonical Item model tests Run #8はsuccess。マージはユーザーの明示許可を待つ。
+2. PR #171マージ後、次回通常scheduled Daily Reportで参考サイト一覧に「自動収集：○／×」が表示されることを確認する。手動Daily Reportは起動しない。
+3. DK Pluginsは独立した次の変更として、手動確認用参考サイトへ移す案を検討する。KageDesuと同じく個別PRにする。
+
+---
+
 ## 次の作業（2026-11-30 JST・Source Checkの手動確認対象整理）
 
 1. PR `fix/kagedesu-reference-only-20261130` の差分・CIを確認する。KageDesu Workshopは `reference_only=true`／`monitoring_enabled=false` とし、Slackの「素材・プラグイン関連サイト一覧」に残す。マージはユーザーの明示許可を待つ。

@@ -1,3 +1,13 @@
+## 最新確認（2026-11-30 JST・KageDesu参考サイト化と自動収集表示）
+
+- PR [#170](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/170) をSquash merge。merge commit：`7e3cf5b118e3e6747c8e7fe41d2d4500905d22f2`。
+- Slackの「素材・プラグイン関連サイト一覧」に「自動収集：○／×」を追加する方針。ここでの自動収集は個別の素材・プラグイン情報を抽出する機能であり、ページ変化を検知するSource Checkとは区別する。
+- 現在のreference_onlyサイト（KageDesu Workshop、GameDevMarket、Maker Devs、RPG Refuge、New RPG Project）は全て自動収集×。GameDevMarketはcollector実装ファイルが残っているが、現行 `data/sites/sites.json` では `collection=false`、`sources/registry.py` の有効SOURCESにも含まれないため×が正しい。Maker DevsもSITE台帳で `collection=false`。その他は有効collectorなし。
+- PR [#171](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/171) を作成済み・Open・未マージ。Classification Audit Run #337（46386045946）とCanonical Item model tests Run #8（46386045869）は両方success。構文検証・回帰テストもsuccess。
+- DK Pluginsは引き続き別件として扱う。KageDesuの自動監視は停止済みだが、参考リンクと公開RSS URLは保持。Daily Report手動実行、Slack送信、seen／pending／Archive／PRE／Notion変更は行っていない。
+
+---
+
 ## 最新確認（2026-11-30 JST・KageDesu Workshopを手動確認用参考サイトへ移行）
 
 - main基準：`103675b3d3d56a23588bb9121180a36f1ac8a414`。PR #166でKageDesuの公開RSS fallbackを追加済みだが、通常Daily Report Run #275（2026-11-30 11:43 JST）ではトップページ・RSSともConnectTimeout。1回再試行後も取得できなかった。

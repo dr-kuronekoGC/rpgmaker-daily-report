@@ -71,6 +71,16 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
             "https://newrpg.seesaa.net/index.rdf",
         )
 
+    def test_reference_only_sites_explicitly_mark_automatic_collection_unavailable(self):
+        reference_sites = [
+            site for site in SOURCE_CHECK_SITES
+            if site.get("reference_only")
+        ]
+        self.assertTrue(reference_sites)
+        for site in reference_sites:
+            with self.subTest(site=site["name"]):
+                self.assertIs(site.get("automatic_collection"), False)
+
     def test_inaccessible_sites_are_explicitly_manual_only(self):
         manual_only_names = {
             "Maker Devs",
@@ -111,6 +121,8 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
         self.assertIn("対象：", output)
         self.assertIn("主な言語：", output)
         self.assertIn("サイト種別：", output)
+        self.assertIn("自動収集：×", output)
+        self.assertIn("○＝自動収集対象、×＝手動確認", output)
         self.assertIn("GameDevMarket", output)
         self.assertIn("KageDesu Workshop", output)
         self.assertIn("Maker Devs", output)

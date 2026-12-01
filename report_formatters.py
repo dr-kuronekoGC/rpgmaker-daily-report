@@ -662,6 +662,11 @@ def format_source_check_metadata(item):
     if isinstance(language, str) and language.strip():
         details.append("主な言語：" + language.strip())
 
+    automatic_collection = item.get("automatic_collection")
+    if isinstance(automatic_collection, bool):
+        indicator = "○" if automatic_collection else "×"
+        details.append("自動収集：" + indicator)
+
     site_type = item.get("site_type")
     if isinstance(site_type, str) and site_type.strip():
         details.append("サイト種別：" + site_type.strip())
@@ -696,8 +701,8 @@ def format_reference_sites(sites=None):
         "",
         "────────────────────",
         "【📚 素材・プラグイン関連サイト一覧】",
-        "個別の素材・プラグインを自動抽出していないサイトの一覧です。対象分野・主な言語から、確認したいサイトを選べます。",
-        "ページ変化を検知できたサイトは、上の「SOURCE CHECK：ページ変化」にも掲載します。",
+        "情報源の参考リンク一覧です。自動収集は個別の素材・プラグインの抽出を指し、○＝自動収集対象、×＝手動確認です。",
+        "ページ変化の検知（Source Check）とは別の機能です。ページ変化を検知できたサイトは、上の「SOURCE CHECK：ページ変化」にも掲載します。",
     ])
 
     for site in manual_sites:
