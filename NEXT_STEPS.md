@@ -1,3 +1,12 @@
+## 次の作業（2026-12-01 JST・PRE確認と分類判定の状態分離）
+
+1. PR #169を最新main基準に再構成し、Notion「済」のみを `notion_checked_only` として扱う回帰テストを確認する。
+2. PR #168の明示的なユーザー判定を、Notion確認状態を壊さず `human_decision_recorded` として反映する。
+3. 両PRのCI成功と差分を確認してから、マージ許可をユーザーに確認する。
+4. マージ後の状態補完は次回の通常scheduled Notion Syncで確認する。手動Actions、Daily Report、Slack送信は起動しない。
+
+---
+
 ## 次の作業（2026-11-30 JST・自動収集可否表示）
 
 1. PR [#171](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/171) の差分・CI結果は確認済み。Classification Audit Run #337とCanonical Item model tests Run #8はsuccess。マージはユーザーの明示許可を待つ。

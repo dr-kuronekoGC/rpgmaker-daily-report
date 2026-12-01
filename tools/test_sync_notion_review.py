@@ -36,6 +36,7 @@ class SyncStateTests(unittest.TestCase):
         item = next(x for x in updated["items"] if x["pre_id"] == "PRE-00001")
         self.assertEqual(item["status"], "resolved")
         self.assertEqual(item["decision"], "reviewed_in_notion")
+        self.assertEqual(item["classification_review_status"], "notion_checked_only")
         self.assertEqual(item["resolved_at"], "2026-10-18T12:00:00+09:00")
         self.assertEqual(summary["resolved_from_notion"], ["PRE-00001"])
         self.assertEqual(next(x for x in page_updates if x[0] == "page-PRE-00002")[1]["確認状態"]["select"]["name"], REVIEWED)
@@ -71,6 +72,27 @@ class SyncStateTests(unittest.TestCase):
         _, _, creates, summary = sync_state(queue, [])
         self.assertEqual(creates[0]["properties"]["確認状態"]["select"]["name"], REVIEWED)
         self.assertEqual(summary["marked_done_in_notion"], ["PRE-00001"])
+
+    def test_legacy_notion_only_resolution_is_backfilled_when_page_is_missing(self):
+        queue = {
+            "version": 1,
+            "next_pre_number": 2,
+            "items": [
+                {
+                    "pre_id": "PRE-00001", "status": "resolved",
+                    "decision": "reviewed_in_notion", "url": "https://example.com/1",
+                },
+            ],
+        }
+        updated, _, creates, _ = sync_state(queue, [])
+        self.assertEqual(
+            updated["items"][0]["classification_review_status"],
+            "notion_checked_only",
+        )
+        self.assertEqual(
+            creates[0]["properties"]["確認状態"]["select"]["name"],
+            REVIEWED,
+        )
 
     def test_duplicate_notion_pre_ids_fail_closed(self):
         pages = [

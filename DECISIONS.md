@@ -1,3 +1,14 @@
+## 2026-12-01：PRE確認完了と分類判定の区別
+
+- PRE台帳の `status=resolved` は確認キュー上の作業完了を示し、分類判断の確定を必ずしも意味しない。
+- Notionの「済」はPRE確認の完了として扱い、分類判断を記録していない場合は `classification_review_status=notion_checked_only` とする。これは分類精度評価の正解ラベルに含めない。
+- `review_decisions.json` に明示されたユーザー判断を台帳へ適用した場合は `classification_review_status=human_decision_recorded` とする。同じ判定の再取込では既存decision・noteを上書きせず、状態フィールドが欠けている場合だけ補完する。
+- 既存の `classification_status`（自動分類の確認要否）とPREキューの `status` は別軸。今回の状態フィールドは両者を置き換えない。
+- 精度評価では `human_decision_recorded` のみを人手ラベルとして使い、Notion確認のみ・由来不明の旧データは未評価とする。
+- Archive、Slack、収集済みデータ、Notionの分類値はこの設計変更では書き換えない。
+
+---
+
 ## 2026-11-30：参考サイト一覧に自動収集可否を表示
 
 - 参考サイト一覧に「自動収集：○／×」を表示する。○は個別の素材・プラグイン情報を有効なcollectorで自動抽出する対象、×は手動確認を要するサイト。
