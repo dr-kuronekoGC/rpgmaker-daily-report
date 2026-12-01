@@ -29,6 +29,7 @@ class ReviewDecisionImportTests(unittest.TestCase):
         self.assertEqual(queue["items"][0]["status"], "open")
         self.assertEqual(updated["items"][0]["status"], "resolved")
         self.assertEqual(updated["items"][0]["decision"], "plugin")
+        self.assertEqual(updated["items"][0]["classification_review_status"], "human_decision_recorded")
         self.assertEqual(updated["items"][0]["review_note"], "Reusable plugin")
         self.assertEqual(updated["items"][0]["resolved_at"], "2026-10-13T12:00:00+09:00")
         self.assertEqual(summary["applied"], 1)
@@ -56,7 +57,8 @@ class ReviewDecisionImportTests(unittest.TestCase):
         updated, summary = apply_decisions(queue, payload)
         self.assertEqual(summary["applied"], 0)
         self.assertEqual(summary["already_applied"], 1)
-        self.assertEqual(updated, queue)
+        self.assertEqual(summary["classification_status_backfilled"], ["PRE-00002"])
+        self.assertEqual(updated["items"][1]["classification_review_status"], "human_decision_recorded")
 
     def test_same_decision_with_different_note_preserves_existing_note(self):
         queue = make_queue()
@@ -70,7 +72,8 @@ class ReviewDecisionImportTests(unittest.TestCase):
 
         self.assertEqual(summary["applied"], 0)
         self.assertEqual(summary["already_applied"], 1)
-        self.assertEqual(updated, queue)
+        self.assertEqual(summary["classification_status_backfilled"], ["PRE-00002"])
+        self.assertEqual(updated["items"][1]["classification_review_status"], "human_decision_recorded")
         self.assertEqual(updated["items"][1]["review_note"], "resource")
 
     def test_duplicate_decision_ids_are_rejected(self):
