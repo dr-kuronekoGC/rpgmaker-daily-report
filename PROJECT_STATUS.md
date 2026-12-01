@@ -1,3 +1,12 @@
+## 最新確認（2026-12-01 JST・PR #171マージ／PRE状態分離対応）
+
+- PR [#171](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/171) をSquash merge。merge commit：`2764e0d6a809dd5f29835acf13d8e9603a7db95b`。参考サイト一覧の「自動収集：○／×」表示をmainへ反映。
+- PRE台帳では、Notion「済」による確認キュー完了と、分類内容の人手判定を区別する方針。Notion確認のみは `notion_checked_only`、明示的なユーザー判定は `human_decision_recorded` とする。
+- PR #169の状態分離変更を最新main基準に再構成中。PR #168のPRE-00553〜00563の判定記録は、この変更の安全性確認後に別途反映する。
+- 手動Daily Report、Slack送信、seen／pending／Archive／PRE／Notionデータの手動変更は行っていない。
+
+---
+
 ## 最新確認（2026-11-30 JST・KageDesu参考サイト化と自動収集表示）
 
 - PR [#170](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/170) をSquash merge。merge commit：`7e3cf5b118e3e6747c8e7fe41d2d4500905d22f2`。
