@@ -1,3 +1,12 @@
+## 2026-12-02：古いPR #150/#151の整理
+
+- PR #150（2026-11-16時点の管理MD更新）は、その後のmainに同内容・後続情報が反映済みであり、古い申し送りを上書きする危険があるため未マージでクローズ。追加の変更は不要。
+- PR #151（PRE-00552の読み取り専用診断）はRun #44087664074で専用診断を実行済み。HTTP 200でも本文は229文字の `body_unverified`。代替経路・Waybackを試行し、公開JSからfetch／XHR系API呼び出しは検出されなかった。PRE-00552はmainでユーザー判断によりpluginとしてresolved済みであり、診断Workflowを恒久採用する必要性は低いため未マージでクローズ。
+- Run #44087672710は専用診断ではなくClassification Audit。以前の管理MDの「診断実行証拠なし」という記載を訂正する。
+- 両PRとも未マージ・merge commitなし。ブランチは削除せず保持。今後必要な変更が生じた場合は最新mainから独立して再構成する。
+
+---
+
 ## 2026-12-02：PRE-00553〜00563の明示的なユーザー判定を最新mainへ再統合
 
 - PR #168の11件の判定を最新main基準で再構成。`review_decisions.json` に既存328件を維持したまま11件を追加。
@@ -44,7 +53,7 @@
 - Run #263はマージ前の実行であり、Reddit除外後の実地確認とはみなさない。次回通常scheduled runで検証し、手動Daily Reportは起動しない。
 - Source CheckのKageDesu WorkshopとDK PluginsはRun #263でconnect timeout=10秒、1回再試行後も失敗。公開情報は検索で確認できるためサイト閉鎖とは判定しない。
 - 接続タイムアウトを理由にtimeout延長・再試行増加・collector停止を即決しない。通常runで再発を確認し、必要ならDNS/TCP段階と公式公開feed/APIを調査する。アクセス制限回避は行わない。
-- PR #151のActions成功runは通常Classification Auditであり、専用PRE-00552診断artifactは生成されていない。PRE-00552はmain上でpluginとしてresolved済みのため、専用診断は優先度を下げる。
+- PR #151の専用PRE-00552診断はRun #44087664074で実行済み。Run #44087672710は別のClassification Audit。診断結果とPRの整理は2026-12-02の最新記録を参照。
 - PR #150/#151は古いbaseを持つ。最新mainにそのままマージせず、必要な変更のみ再構成する。
 
 ---
