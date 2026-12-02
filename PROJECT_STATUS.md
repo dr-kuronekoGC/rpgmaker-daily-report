@@ -1,7 +1,7 @@
 ## 最新確認（2026-12-02 JST・PR #150/#151整理）
 
 - 最新main確認時点：`3ac5d38a6142c370cde0c5e9efcc2cd0c15eae1a`。PR #168はSquash merge済み（main反映SHA `cdc674e04bbea53e510b863efda944bb807dafd6`）、PR #169は重複のため未マージでクローズ済み。
-- PR #150（古い管理MD更新）とPR #151（PRE-00552読み取り専用診断）を2026-12-02に未マージでクローズ。両PRともmerge commitなし。ブランチは削除していない。
+- PR #150（古い管理MD更新）とPR #151（PRE-00552読み取り専用診断）を2026-12-02に未マージでクローズ。両PRともGitHubの `merged=false`／`merged_at=null` を確認。#151の `merge_commit_sha` フィールドには値があるが、マージ実績を示すものではない。ブランチは削除していない。
 - PR #151の専用診断はRun #44087664074で実行され、job `diagnose` はsuccess。ログ上、PRE-00552はHTTP 200、`body_unverified`、本文229文字、`#ipsLayout_mainArea` 抽出。代替経路・Waybackを試行し、公開JSはHTTP 200／4,381 bytes、検出したfetch／XHR系API呼び出しは0件。
 - 専用Artifact `pre-00552-body-diagnostic` は14日保存で作成されたが、2026-12-02時点でArtifacts一覧には存在せず、期限切れと判断。診断結果はActions job logで確認できた。
 - 以前の記録にある「専用診断の実行証拠なし」「専用Artifactなし」は誤り。Run #44087664074が診断実行の証拠。Run #44087672710は別のClassification Auditである。
