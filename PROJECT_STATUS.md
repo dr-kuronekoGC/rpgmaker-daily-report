@@ -1,3 +1,13 @@
+## 最新確認（2026-12-02 JST・PR #168を最新main基準で再構成）
+
+- PR #168の元ブランチはmainから5コミット先行・11コミット遅れ。元の `classification_review.json` には最新mainのPRE-00564〜00566がなく、#172で導入された `classification_review_status` も含まれていなかったため、そのままのマージは不可と判断。
+- 最新mainの566件を基準に、PRE-00553〜00563の11件だけを明示的なユーザー判定として反映。`classification_review_status=human_decision_recorded` を設定し、PRE-00564〜00566および他のNotion確認状態を保持。
+- `review_decisions.json` はmainの既存328件を保持して11件を追加（計339件）。
+- Archive、seen／pending、収集データ、Notion、Slackは変更していない。手動Daily Report／Notion Syncも実行していない。
+- PR #168は修正後の差分・CI確認待ち。未マージ。
+
+---
+
 ## 最新確認（2026-12-01 JST・PR #171マージ／PRE状態分離対応）
 
 - PR [#171](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/171) をSquash merge。merge commit：`2764e0d6a809dd5f29835acf13d8e9603a7db95b`。参考サイト一覧の「自動収集：○／×」表示をmainへ反映。
