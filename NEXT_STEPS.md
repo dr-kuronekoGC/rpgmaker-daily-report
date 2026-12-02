@@ -1,10 +1,9 @@
-## 次の作業（2026-12-02 JST・PRE-00553〜00563の最新main再統合）
+## 次の作業（2026-12-02 JST・古いPR整理後）
 
-1. PR #168を最新main基準で再構成。11件の明示的判定を追加し、`human_decision_recorded` として記録する。
-2. `classification_review.json` のPRE-00564〜00566とNotion確認状態が維持されていることを確認する。
-3. PR #168の差分・JSON検証・関連CIを確認する。マージはユーザーの明示許可を待つ。
-4. PR #169は#172で同じ状態分離がmainに入ったため、重複範囲を確認して扱いを判断する。クローズは別途許可を得る。
-5. Daily Report、Notion Syncの手動実行、Slack送信、Archive／seen／pending／Notionの手動変更は行わない。
+1. PR #150/#151は未マージでクローズ済み。ブランチは削除せず保持。
+2. PR #151のPRE-00552診断結果は `PROJECT_STATUS.md` の最新記録を参照。診断Workflowのmain取り込みは不要と判断。
+3. PR #159など残るOpen PRを最新main基準で個別に確認する。古いbaseのPRはそのままマージしない。
+4. Daily Report／Notion Syncの手動実行、Slack送信、Archive／seen／pending／PRE実データ／Notionの手動変更は行わない。
 
 ---
 
@@ -39,8 +38,8 @@
 1. 次回の通常scheduled Daily Reportで、Redditが収集対象・Source Health集計から除外されたことを確認する。手動実行は行わない。
 2. Source CheckのKageDesu Workshop／DK Pluginsは、公開サイトの活動情報が確認できる一方、GitHub Actionsではconnect timeout。現時点で停止・URL変更・timeout延長を行わず、次回通常runでも再発するか確認する。
 3. 再発時はDNS／TCP接続段階の切り分けと、公式に公開されたRSS/APIの有無を調べる。Cookie、proxy、偽装User-Agent等による制限回避はしない。
-4. PR #151のPRE-00552専用診断はActions上で実行された証拠がない。対象PREはmainでpluginとしてresolved済みのため、緊急対応は不要。必要性を再評価し、古いPRをそのままマージしない。
-5. PR #150/#151は古いbase。再利用が必要な変更だけを最新mainから作り直す。PRのクローズは別途判断する。
+4. PR #151の専用診断はRun #44087664074で実行済み。PRE-00552はmainでpluginとしてresolved済み。診断結果はPROJECT_STATUS.mdを参照し、古いPRは未マージでクローズ済み。
+5. PR #150/#151は未マージでクローズ済み。再利用が必要な変更が新たに見つかった場合のみ、最新mainから作り直す。
 
 ---
 
