@@ -1,10 +1,13 @@
-## 最新確認（2026-12-02 JST・PR #168を最新main基準で再構成）
+## 最新確認（2026-12-02 JST・PR #150/#151整理）
 
-- PR #168の元ブランチはmainから5コミット先行・11コミット遅れ。元の `classification_review.json` には最新mainのPRE-00564〜00566がなく、#172で導入された `classification_review_status` も含まれていなかったため、そのままのマージは不可と判断。
-- 最新mainの566件を基準に、PRE-00553〜00563の11件だけを明示的なユーザー判定として反映。`classification_review_status=human_decision_recorded` を設定し、PRE-00564〜00566および他のNotion確認状態を保持。
-- `review_decisions.json` はmainの既存328件を保持して11件を追加（計339件）。
-- Archive、seen／pending、収集データ、Notion、Slackは変更していない。手動Daily Report／Notion Syncも実行していない。
-- PR #168は修正後の差分・CI確認待ち。未マージ。
+- 最新main確認時点：`3ac5d38a6142c370cde0c5e9efcc2cd0c15eae1a`。PR #168はSquash merge済み（main反映SHA `cdc674e04bbea53e510b863efda944bb807dafd6`）、PR #169は重複のため未マージでクローズ済み。
+- PR #150（古い管理MD更新）とPR #151（PRE-00552読み取り専用診断）を2026-12-02に未マージでクローズ。両PRともmerge commitなし。ブランチは削除していない。
+- PR #151の専用診断はRun #44087664074で実行され、job `diagnose` はsuccess。ログ上、PRE-00552はHTTP 200、`body_unverified`、本文229文字、`#ipsLayout_mainArea` 抽出。代替経路・Waybackを試行し、公開JSはHTTP 200／4,381 bytes、検出したfetch／XHR系API呼び出しは0件。
+- 専用Artifact `pre-00552-body-diagnostic` は14日保存で作成されたが、2026-12-02時点でArtifacts一覧には存在せず、期限切れと判断。診断結果はActions job logで確認できた。
+- 以前の記録にある「専用診断の実行証拠なし」「専用Artifactなし」は誤り。Run #44087664074が診断実行の証拠。Run #44087672710は別のClassification Auditである。
+- PRE-00552は最新mainでユーザー判断によりpluginとしてresolved済み。診断Workflowを恒久的にmainへ取り込む必要性は低く、#151の変更は採用しない。
+- #150の管理MDは2026-11-16時点の古い申し送りで、現在のmainに後続記録があるため採用しない。必要な最新情報はmainの管理MDへ本記録として反映。
+- 今回はPR状態と管理MDのみ変更。ブランチ削除、Archive／seen／pending／PRE実データ、Notion、Slack、Daily Report／Notion Syncの手動実行は行っていない。
 
 ---
 
@@ -47,7 +50,7 @@
 - Run #263のSource Checkは7/9 monitored、failed=2。KageDesu Workshop（`kdworkshop.net`）とDK Plugins（`dk-plugins.ru`）はどちらもconnect timeout=10秒、1回再試行後も失敗。HTTP 403等の拒否ではない。
 - 2026-11-25の外部検索では両サイトの公開情報・プラグイン掲載が確認できた。KageDesuは11/20付近の投稿情報、DK Pluginsは2026-06-30のニュース等が検索インデックスに存在する。ただしGitHub Actionsからの到達性は別問題で、ブラウザ直接取得もタイムアウトした。サイト閉鎖とは判断しない。
 - Source Checkの接続タイムアウトは現行コードで1回再試行済み。単純なtimeout延長や再試行増加は未実施。ネットワーク制約回避やアクセス制限回避はしない。
-- PR #151のClassification Audit Run #44087672710はsuccessだが、PRE-00552専用診断step/artifactは存在しない（artifactはopen-review-queue-auditとnormalized-review-corpusのみ）。専用診断が実行された証拠はない。PRE-00552自体はmain上でユーザー判断によりpluginとしてresolved済みのため、専用診断の優先度を下げる。
+- PR #151の専用診断はRun #44087664074（job `diagnose`）で実行済み。Run #44087672710は別のClassification Audit。診断結果は2026-12-02の最新確認記録を参照。
 - PR #150/#151はいずれも古いbase SHA `63df019c681f898db071b444fb8e608fa3f3e6de`。現mainへそのままマージしない。既存の判定・Archive・seen・pending・Notion・Slackデータは変更していない。
 
 ---
