@@ -1,3 +1,12 @@
+## 2026-12-02：PRE-00553〜00563の明示的なユーザー判定を最新mainへ再統合
+
+- PR #168の11件の判定を最新main基準で再構成。`review_decisions.json` に既存328件を維持したまま11件を追加。
+- `classification_review.json` は最新mainの全566件を保持し、PRE-00553〜00563の判定・注記のみを反映。PRE-00564〜00566とNotion確認状態を維持する。
+- 11件は `classification_review_status=human_decision_recorded` とし、Notion「済」のみを示す `notion_checked_only` と区別する。
+- Archive、seen／pending、収集データ、Notion、Slackは変更しない。Daily Report／Notion Syncの手動実行も行わない。
+
+---
+
 ## 2026-12-01：PRE確認完了と分類判定の区別
 
 - PRE台帳の `status=resolved` は確認キュー上の作業完了を示し、分類判断の確定を必ずしも意味しない。

@@ -1,3 +1,13 @@
+## 次の作業（2026-12-02 JST・PRE-00553〜00563の最新main再統合）
+
+1. PR #168を最新main基準で再構成。11件の明示的判定を追加し、`human_decision_recorded` として記録する。
+2. `classification_review.json` のPRE-00564〜00566とNotion確認状態が維持されていることを確認する。
+3. PR #168の差分・JSON検証・関連CIを確認する。マージはユーザーの明示許可を待つ。
+4. PR #169は#172で同じ状態分離がmainに入ったため、重複範囲を確認して扱いを判断する。クローズは別途許可を得る。
+5. Daily Report、Notion Syncの手動実行、Slack送信、Archive／seen／pending／Notionの手動変更は行わない。
+
+---
+
 ## 次の作業（2026-12-01 JST・PRE確認と分類判定の状態分離）
 
 1. PR #169を最新main基準に再構成し、Notion「済」のみを `notion_checked_only` として扱う回帰テストを確認する。
