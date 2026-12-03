@@ -199,6 +199,10 @@ SOURCE_CHECK_SITES = [
         "resource_types": ["プラグイン"],
         "language": "英語・ロシア語",
         "site_type": "プラグイン配布サイト",
+        "reference_only": True,
+        "automatic_collection": False,
+        "monitoring_enabled": False,
+        "monitoring_note": "GitHub Actionsからの接続タイムアウト、または本文・コンテンツリンクを取得できない状態が複数回続いているため、自動監視を停止して手動確認用の参考サイトとして保持",
     },
     {
         "name": "Hakuen Studio",

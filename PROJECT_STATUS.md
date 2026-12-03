@@ -1,3 +1,18 @@
+## 最新確認（2026-12-03 JST・DK Pluginsの手動確認用参考サイト化PR）
+
+- 作業開始時のmain：`ee05a5f8efae7fdee7acc0f8c5d517b9d36ae496`。Open PRは0件だった。
+- PR [#173](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/173) を作成。DK PluginsをSource Checkの監視対象から外し、手動確認用の参考サイト一覧に保持する変更。Open・未マージ。baseは上記main SHA。
+- 変更は合計5ファイル（コード・テスト2ファイル、管理MD3ファイル）。既存URL `https://dk-plugins.ru/mz/dktools/` は維持し、`reference_only=true`／`automatic_collection=false`／`monitoring_enabled=false` とする。サイト閉鎖扱いにはしない。
+- 根拠：通常Run #275（46342685053）、#276（46527100840）、#278（46827675829）、#279（46929011572）で、DK Pluginsは接続タイムアウトまたは有効な本文・コンテンツリンクなしとして繰り返し取得できなかった。Source Checkの監視継続より手動参考リンクとして保持する方が適切と判断。
+- 公開検索ではDK Pluginsのサイト活動を確認。DK-Doctorのニュースは2026-06-30付、プラグイン更新は2026-05-25付で掲載されている。サイト閉鎖とは判断しない。今回、GitHub Actionsから利用できる公式代替RSS/APIは確認できていない。
+- Run #279のSource Healthは28/31 OK、PARTIAL 2、ERROR 1。Oniromancieは39成功／2失敗で、VX／VX Aceカテゴリページが各30秒のread timeout。Run #278では別のXPカテゴリページが1件timeout。失敗URLが固定されていないため、一時的な通信障害とみなし、再試行拡大・共通timeout延長は行わない。
+- Project1 RPG Maker（中国語）はRun #279で1ページ目が30秒timeout。直前のRun #277/#278では取得できており、現時点では単発障害としてコード変更しない。
+- PR #171の参考サイト一覧表示はRun #279で確認済み。Slack送信HTTP 200、一覧に「自動収集：×」と手動監視注記が表示された。
+- 今回はPRブランチ上の設定・テスト・管理MDのみ。Archive、seen／seen_global、pending、PRE台帳、判定履歴、Notion、Slackデータは手動変更していない。Daily Report／Source Checkの手動実行もしていない。
+- PR #173のClassification Audit Run #342（47058967172）はsuccess。`python -m unittest discover -s tools -p 'test_*.py' -v` を含む全stepがsuccessし、追加したDK Pluginsの回帰テストも実行対象。PRはOpen・未マージ。マージはユーザーの明示許可待ち。
+
+---
+
 ## 最新確認（2026-12-02 JST・PR #150/#151整理）
 
 - 最新main確認時点：`3ac5d38a6142c370cde0c5e9efcc2cd0c15eae1a`。PR #168はSquash merge済み（main反映SHA `cdc674e04bbea53e510b863efda944bb807dafd6`）、PR #169は重複のため未マージでクローズ済み。
