@@ -1,3 +1,11 @@
+## 次の作業（2026-12-03 JST・PRE-00567確認後）
+
+1. PRE-00567はplugin／battle／MZとして判定済み。PRのCIと差分を確認し、Notionは通常の定期同期で「済」になることを確認する。Notion Syncの手動実行はしない。
+2. 次の未確認PREはPRE-00564〜PRE-00566。1件ずつ元ページを確認し、判定する。
+3. Hakuen StudioとGameDevMarketのSource Checkはページ変化通知のみ。通知を実際の更新内容と混同せず、別途確認する。
+
+---
+
 ## 次の作業（2026-12-03 JST・DK Plugins手動確認用参考サイト化）
 
 1. PR #173はSquash merge済み（merge commit `043dd886ddd895de7bfb75870d54a761bdab702d`）。
