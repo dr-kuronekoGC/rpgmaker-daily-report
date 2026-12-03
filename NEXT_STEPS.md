@@ -1,7 +1,7 @@
 ## 次の作業（2026-12-03 JST・DK Plugins手動確認用参考サイト化）
 
-1. PR [#173](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/173) の差分とCIを確認する。CI成功後も未マージで報告し、マージはユーザーの明示許可を待つ。
-2. マージ後、次回の通常scheduled Daily ReportでDK PluginsがSource Check監視数から外れ、手動確認用参考サイト一覧に「自動収集：×」で表示されることを確認する。手動実行はしない。
+1. PR #173はSquash merge済み（merge commit `043dd886ddd895de7bfb75870d54a761bdab702d`）。
+2. 次回の通常scheduled Daily ReportでDK PluginsがSource Check監視数から外れ、手動確認用参考サイト一覧に「自動収集：×」で表示されることを確認する。手動実行はしない。
 3. OniromancieはRun #278/#279で異なるカテゴリURLがread timeout。直近Run #277では正常だったため、失敗URLが継続・固定するまでは変更しない。共通timeout延長や無条件の再試行増加は行わない。
 4. Project1 RPG Maker（中国語）はRun #279のみtimeoutし、直前のRun #277/#278では取得できている。次回通常runで再発するか確認する。
 5. Hakuen StudioのHTTP 429等、Source Checkの残る失敗はDK Pluginsと混ぜず、別件として原因を確認する。
