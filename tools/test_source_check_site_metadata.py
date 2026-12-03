@@ -61,6 +61,20 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
             "https://kdworkshop.net/feed/",
         )
 
+    def test_dk_plugins_is_reference_only_and_keeps_existing_url(self):
+        site = next(
+            site for site in SOURCE_CHECK_SITES
+            if site.get("name") == "DK Plugins"
+        )
+        self.assertTrue(site.get("reference_only"))
+        self.assertIs(site.get("automatic_collection"), False)
+        self.assertIs(site.get("monitoring_enabled"), False)
+        self.assertEqual(
+            site.get("url"),
+            "https://dk-plugins.ru/mz/dktools/",
+        )
+        self.assertTrue(site.get("monitoring_note"))
+
     def test_new_rpg_project_has_public_feed_fallback(self):
         site = next(
             site for site in SOURCE_CHECK_SITES
@@ -86,6 +100,7 @@ class TestSourceCheckSiteMetadata(unittest.TestCase):
             "Maker Devs",
             "RPG Refuge（2D素材フォーラム）",
             "KageDesu Workshop",
+            "DK Plugins",
             "New RPG Project",
         }
         for site in SOURCE_CHECK_SITES:
