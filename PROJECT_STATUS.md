@@ -578,3 +578,10 @@ PR #117マージ後の通常収集で、各項目が改善・継続・解消の�
 - このDaily ReportはPR #166のマージ前に実行されたため、KageDesu RSS fallbackの実地検証はまだ。次回の通常scheduled Daily Report／Source Checkで確認する。
 - Notion PRE Review Syncは2時間ごとのschedule（cron 17 */2 * * *）で別workflow。Daily Report完了後の同期runは現時点で未確認。次の同期runでPRE-00553〜00562の反映を確認する。
 - DK Pluginsはトップページ／DKToolsページともGitHub ActionsのAzure runnerからTCP timeout。監視URLは変更しない。
+
+
+## 2026-12-03：PRE-00564〜00566のユーザー判定
+- PRE-00564：ユーザー確認でMZプラグインとして採用。パララックスマップ編集系（map_events）に分類。無料デモはitch.ioで配布されるが、フル版価格・ライセンス等は未確認。
+- PRE-00565：ユーザー確認で、本文閲覧にはログインが必要と判明。内容未確認のため採否・分類を確定せずopenを維持。タイトルから開発情報／スクリプトリファレンスの可能性はあるが推定に留める。
+- PRE-00566：ユーザー確認でMZ自動戦闘プラグインとして採用。battleに分類。フォーラム本文未取得のため、価格・ライセンス・依存関係・実機動作は未確認。
+- PRE-00564と00566の決定を判定記録に追加。PRE-00565は未解決として保留。Notion Sync／Daily Reportの手動実行はしていない。
