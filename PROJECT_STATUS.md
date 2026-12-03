@@ -4,7 +4,7 @@
 - PRE-00565：投稿本文はログイン必須で未確認。スクリプトリファレンス／開発情報の可能性はあるが、採否・分類を確定せずopenを維持。
 - PRE-00566：ユーザー確認でRPG Maker MZ用自動戦闘プラグインとして採用（battle）。本文未取得のため価格・ライセンス・依存関係・実機動作は未確認。
 - PRE-00567：RPG Maker MZ用戦闘加速プラグインとして採用（battle）。フォーラム内5星屑ポイントが必要で有料扱い、現金価格・ライセンス等は未確認。
-- PRE-00564・00566・00567の判定をArchive／classification_review／review_decisionsへ反映するPR #174を更新。CI確認中。マージは未実施。Notion Sync／Daily Reportの手動実行なし。
+- PR [#174](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/174)を2026-12-03にSquash merge（`346f9e0a8d746169984eb42109e66aa1bbe95307`）。PRE-00564・00566・00567の判定をArchive／classification_review／review_decisionsへ反映。Classification Audit／Engine Backfill Auditはsuccess。PRE-00565はログイン制限によりopenのまま保留。Notion Sync／Daily Reportの手動実行なし。
 
 ---
 
