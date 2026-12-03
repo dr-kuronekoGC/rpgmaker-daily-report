@@ -1,3 +1,21 @@
+## 最新確認（2026-12-03 JST・PRE-00564〜00567判定）
+
+- PRE-00564：ユーザー確認でRPG Maker MZ用プラグインとして採用。パララックスマップ編集系（map_events）。itch.ioの無料デモを確認。フル版価格・ライセンス等は未確認。
+- PRE-00565：投稿本文はログイン必須で未確認。スクリプトリファレンス／開発情報の可能性はあるが、採否・分類を確定せずopenを維持。
+- PRE-00566：ユーザー確認でRPG Maker MZ用自動戦闘プラグインとして採用（battle）。本文未取得のため価格・ライセンス・依存関係・実機動作は未確認。
+- PRE-00567：RPG Maker MZ用戦闘加速プラグインとして採用（battle）。フォーラム内5星屑ポイントが必要で有料扱い、現金価格・ライセンス等は未確認。
+- PRE-00564・00566・00567の判定をArchive／classification_review／review_decisionsへ反映するPR #174を更新。CI確認中。マージは未実施。Notion Sync／Daily Reportの手動実行なし。
+
+---
+
+## 最新確認（2026-12-03 JST・PRE-00567確認）
+
+- PRE-00567「【MZ】飞猫云工作室上新了！战斗加速插件」をユーザー確認に基づきpluginとして確定。RPG Maker MZ用、機能分類battle、フォーラム内5星屑ポイントが必要なため有料扱い（現金価格は未確認）。
+- ZIP添付（8.6 KB）を確認。ライセンス、商用利用、クレジット条件は不明のまま保持。投稿公開日は2020-12-14であり、2026-12-03はBOTの初回収集日。
+- Archive、classification_review、review_decisionsに判定を反映するPRを作成。Notion PRE確認台帳は既存の定期同期Workflowに任せ、手動実行しない。
+
+---
+
 ## 最新確認（2026-12-03 JST・DK Pluginsの手動確認用参考サイト化PR）
 
 - 作業開始時のmain：`ee05a5f8efae7fdee7acc0f8c5d517b9d36ae496`。Open PRは0件だった。
