@@ -4,7 +4,7 @@
 - サイト自体は閉鎖扱いにしない。公開検索では2026-06-30のDK-Doctorニュースや2026-05-25のプラグイン更新が確認できる。既存のDKToolsページURLを保持し、`reference_only=true`、`automatic_collection=false`、`monitoring_enabled=false` として手動確認用一覧に表示する。
 - 公式の代替RSS/APIは今回確認できていない。通常の公開情報・許可された経路が確認できるまでは、アクセス制限回避や認証情報・proxy等の利用はしない。
 - 再開は、通常scheduled runで有効なページ内容を安定して取得できるか、公式に公開された代替feedを確認できた場合に別途判断する。
-- PR #173で変更・テスト中。マージはユーザーの明示許可待ち。
+- PR #173で変更・テストし、Classification Audit Run #342 successを確認。ユーザー許可を受けて2026-12-03にSquash merge済み（`043dd886ddd895de7bfb75870d54a761bdab702d`）。次回通常scheduled runで実運用反映を確認する。
 
 ## 2026-12-02：古いPR #150/#151の整理
 
