@@ -9,7 +9,7 @@
 
 ## 現在の状態
 - 次のPRE番号は569。PRE-00565のみ確認待ち。ログイン必須で本文未確認のためopenのまま保留。
-- PRE-00564／00566／00567のユーザー判定は反映済み。Notionは3件「済」、PRE-00565は「未確認」。
+- PRE-00564／00566／00567のユーザー判定は反映済み。PRE-00568もGitHub台帳に登録・plugin判定済み。NotionはPRE-00564／00566／00567が「済」、PRE-00565は「未確認」。PRE-00568は次回の通常定期同期で反映確認。
 - Daily Report Run #282（12/04 06:00 JST）はsuccess。Slack HTTP 200、pending保存成功。PRE review New 0／Carryover 1。
 - Notion PRE Review Sync Run #224（12/04 03:13 JST）はsuccess。手動実行なし。
 - Source Check Run #282：監視7サイト中6サイト確認、変化3・変化なし3・失敗1。Hakuen StudioはHTTP 429。
@@ -29,4 +29,4 @@
 
 ## 次チャット用コピー
 
-このプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PRを確認してください。詳細ルールは `DECISIONS.md`、現在の状態と作業順は `PROJECT_STATUS.md`／`NEXT_STEPS.md`、短い申し送りは `HANDOFF.md` を正としてください。PR #175はSquash merge済みです。次のPRE番号は568、PRE-00565はログイン必須で未確認のため保留です。Sang HendrixのRPG Maker Action Combat Version 2.0.1更新はPRE-00568候補として確認待ち（未登録）です。マージ・手動Workflow実行・Slack送信・データ変更等は明示許可なしに行わず、mainとPRブランチを分けて小さく進めてください。
+このプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PRを確認してください。詳細ルールは `DECISIONS.md`、現在の状態と作業順は `PROJECT_STATUS.md`／`NEXT_STEPS.md`、短い申し送りは `HANDOFF.md` を正としてください。PR #175はSquash merge済みです。次のPRE番号は569、PRE-00565はログイン必須で未確認のため保留です。Sang HendrixのRPG Maker Action Combat Version 2.0.1更新はPRE-00568としてGitHub台帳・Archiveに登録し、plugin判定済みです。Notionは次回の通常定期同期で反映を確認してください。マージ・手動Workflow実行・Slack送信・データ変更等は明示許可なしに行わず、mainとPRブランチを分けて小さく進めてください。
