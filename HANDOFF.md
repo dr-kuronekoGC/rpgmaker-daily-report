@@ -8,8 +8,9 @@
 - main：`debfa44b5556033e659fdab7c290dc3fd2180562`
 - 作業ブランチ：`review/register-pre-00568-sang-hendrix-20261204`
 - PR #177：PRE-00568登録。**Open／未マージ**。Squash mergeの明示許可待ち。
-- PR #177最新head：`d45b1573cd4a076ea0a66469773b4ed234f53c6a`
-- PR #177のClassification Audit（Run #357）とEngine Backfill Audit（Run #57）は、上記headで両方success。
+- HANDOFF更新後のブランチhead：`c7ccfa0a96c57cec2c5943658accaa4e9248f708`
+- PRE-00568登録内容を含む直前コミット：`d45b1573cd4a076ea0a66469773b4ed234f53c6a`
+- 上記PRE登録コミットのClassification Audit（Run #357）とEngine Backfill Audit（Run #57）は両方success。HANDOFFのみの更新コミットについては新しいAudit runは返っていない。
 
 ## 現在の状態
 - 次のPRE番号は**569**。
@@ -23,7 +24,7 @@
 - Sang HendrixのVersion 2.0.1更新（11/30）を確認。既存プラグインの更新情報であり、新規プラグイン発売とは区別。Atelier RGSS／MoghunterとGameDevMarketの正確な差分は未確認。
 
 ## 次の作業
-1. **PR #177の内容とCIを再確認し、ユーザーにSquash mergeの許可を求める。許可前にマージしない。** 最新headで両Auditはsuccess。
+1. **PR #177の内容と最新状態を再確認し、ユーザーにSquash mergeの許可を求める。許可前にマージしない。** PRE登録コミットの両Auditはsuccess。
 2. マージ許可が得られた場合のみSquash mergeし、main SHAとPR merged状態を確認する。
 3. マージ後、次回の通常scheduled Notion PRE Review SyncでPRE-00568が反映されたか読み取り確認する。手動Syncは行わない。
 4. PRE-00565は公開情報で確認できるまで保留。
@@ -40,4 +41,4 @@
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PR、Actions最新状態を確認してください。現在PR #177でPRE-00568（Sang Hendrix Action Combat v2.0.1）の登録を提案中です。PR #177はOpen／未マージで、最新head `d45b1573cd4a076ea0a66469773b4ed234f53c6a` のClassification AuditとEngine Backfill Auditは両方successです。**Squash mergeはまだ許可されていないため、内容を再確認してからユーザーに許可を求め、許可前にマージしないでください。** 次のPRE番号は569。PRE-00565はログイン必須で未確認のため保留です。PRE-00568はGitHub台帳・Archiveへの登録提案段階で、Notion反映は次回通常同期で確認してください。手動Workflow実行・Slack送信・データ変更等は明示許可なしに行わず、mainとPRブランチを分けて進めてください。
+RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PR、Actions最新状態を確認してください。現在PR #177でPRE-00568（Sang Hendrix Action Combat v2.0.1）の登録を提案中です。PR #177はOpen／未マージです。HANDOFF更新後のブランチheadは `c7ccfa0a96c57cec2c5943658accaa4e9248f708`、PRE登録コミット `d45b1573cd4a076ea0a66469773b4ed234f53c6a` のClassification AuditとEngine Backfill Auditは両方successでした。**Squash mergeはまだ許可されていないため、PRの最新状態と差分を再確認してからユーザーに許可を求め、許可前にマージしないでください。** 次のPRE番号は569。PRE-00565はログイン必須で未確認のため保留です。PRE-00568のNotion反映は次回通常同期で確認してください。手動Workflow実行・Slack送信・データ変更等は明示許可なしに行わず、mainとPRブランチを分けて進めてください。
