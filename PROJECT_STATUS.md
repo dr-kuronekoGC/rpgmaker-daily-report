@@ -8,7 +8,8 @@ RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ
 ## 現在の状態
 
 - **PR #175**：2026-12-04にSquash merge済み。管理MDを簡素化し、旧版を `docs/archive/management-md-2026-12-04/` に保存、`HANDOFF.md` を追加。
-- **次のPRE番号**：568
+- **次のPRE番号**：569
+- **PRE-00568**：Sang Hendrix「RPG Maker Action Combat」Version 2.0.1更新。MZ／battle。11/30公開の更新版ZIP（82 MB）、価格39.99 USD以上を確認。ライセンス・商用利用・クレジット条件は未確認。ユーザー確認によりpluginとして採用・登録済み。
 - **確認待ちPRE**：PRE-00565のみ。ログイン必須で本文を確認できないため、採否・分類を確定せずopenを維持。
 - **PRE-00564**：MZプラグイン／map_events。無料デモを確認。フル版価格・ライセンス等は未確認。
 - **PRE-00566**：MZ自動戦闘プラグイン／battle。本文・価格・ライセンス・依存関係・実機動作は未確認。
