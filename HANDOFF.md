@@ -8,18 +8,17 @@
 - PR #175：管理MD整理・旧版アーカイブ・HANDOFF.md追加をSquash merge済み。
 
 ## 現在の状態
-- 次のPRE番号は568。PRE-00565のみ確認待ち。ログイン必須で本文未確認のためopenのまま保留。
+- 次のPRE番号は569。PRE-00565のみ確認待ち。ログイン必須で本文未確認のためopenのまま保留。
 - PRE-00564／00566／00567のユーザー判定は反映済み。Notionは3件「済」、PRE-00565は「未確認」。
 - Daily Report Run #282（12/04 06:00 JST）はsuccess。Slack HTTP 200、pending保存成功。PRE review New 0／Carryover 1。
 - Notion PRE Review Sync Run #224（12/04 03:13 JST）はsuccess。手動実行なし。
 - Source Check Run #282：監視7サイト中6サイト確認、変化3・変化なし3・失敗1。Hakuen StudioはHTTP 429。
-- Sang Hendrixの現行DevlogでRPG Maker Action Combat Version 2.0.1更新（11/30）と基本攻撃・3連コンボのチュートリアル（12/02）を確認。PRE-00568候補だが未登録。Atelier RGSS / MoghunterとGameDevMarketの正確な差分は未確認。
+- Sang HendrixのRPG Maker Action Combat Version 2.0.1更新（11/30）をPRE-00568として登録・plugin判定済み。価格39.99 USD以上、ライセンス等は未確認。Atelier RGSS / MoghunterとGameDevMarketの正確な差分は未確認。
 
 ## 次の作業
-1. Sang HendrixのVersion 2.0.1更新をPRE-00568として登録するかユーザー判断を確認する。
-2. PRE-00565は公開情報で確認できるまで保留。
-3. 次の通常scheduled runでHakuen Studioの429再発とSource Checkの変化を確認。
-4. Notionは通常の定期同期のみ確認。手動Syncは行わない。
+1. PRE-00565は公開情報で確認できるまで保留。
+2. 次の通常scheduled runでHakuen Studioの429再発とSource Checkの変化を確認。
+3. Notionは通常の定期同期のみ確認。手動Syncは行わない。
 
 ## 最重要ルール
 - 最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PRを確認する。
