@@ -8,9 +8,8 @@
 - main：`debfa44b5556033e659fdab7c290dc3fd2180562`
 - 作業ブランチ：`review/register-pre-00568-sang-hendrix-20261204`
 - PR #177：PRE-00568登録。**Open／未マージ**。Squash mergeの明示許可待ち。
-- HANDOFF更新後のブランチhead：`c7ccfa0a96c57cec2c5943658accaa4e9248f708`
 - PRE-00568登録内容を含む直前コミット：`d45b1573cd4a076ea0a66469773b4ed234f53c6a`
-- 上記PRE登録コミットのClassification Audit（Run #357）とEngine Backfill Audit（Run #57）は両方success。HANDOFFのみの更新コミットについては新しいAudit runは返っていない。
+- 上記PRE登録コミットのClassification Audit（Run #357）とEngine Backfill Audit（Run #57）は両方success。HANDOFFのみの更新コミットでは新しいAudit runは確認できていない。
 
 ## 現在の状態
 - 次のPRE番号は**569**。
@@ -41,4 +40,4 @@
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PR、Actions最新状態を確認してください。現在PR #177でPRE-00568（Sang Hendrix Action Combat v2.0.1）の登録を提案中です。PR #177はOpen／未マージです。HANDOFF更新後のブランチheadは `c7ccfa0a96c57cec2c5943658accaa4e9248f708`、PRE登録コミット `d45b1573cd4a076ea0a66469773b4ed234f53c6a` のClassification AuditとEngine Backfill Auditは両方successでした。**Squash mergeはまだ許可されていないため、PRの最新状態と差分を再確認してからユーザーに許可を求め、許可前にマージしないでください。** 次のPRE番号は569。PRE-00565はログイン必須で未確認のため保留です。PRE-00568のNotion反映は次回通常同期で確認してください。手動Workflow実行・Slack送信・データ変更等は明示許可なしに行わず、mainとPRブランチを分けて進めてください。
+RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの `PROJECT_STATUS.md`、`NEXT_STEPS.md`、`DECISIONS.md` とOpen PR、Actions最新状態を確認してください。現在PR #177でPRE-00568（Sang Hendrix Action Combat v2.0.1）の登録を提案中です。PR #177はOpen／未マージです。PRE登録コミット `d45b1573cd4a076ea0a66469773b4ed234f53c6a` のClassification AuditとEngine Backfill Auditは両方successでした。**Squash mergeはまだ許可されていないため、PRの最新状態と差分を再確認してからユーザーに許可を求め、許可前にマージしないでください。** 次のPRE番号は569。PRE-00565はログイン必須で未確認のため保留です。PRE-00568のNotion反映は次回通常同期で確認してください。手動Workflow実行・Slack送信・データ変更等は明示許可なしに行わず、mainとPRブランチを分けて進めてください。
