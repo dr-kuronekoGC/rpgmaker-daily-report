@@ -33,6 +33,19 @@
 - Engine Backfill Audit #64（Run ID `47501175999`）：success。テスト、既存Archive監査、backfill preview作成・アップロードを含む全step成功。履歴Archiveへの書き込みは行っていない。
 - 上記2つのAuditはhead `e927a01d...` に対する結果。今回の申し送り修正コミット後は新headに対するAuditが再実行されるため、最終状態を再確認する。
 
+## PRE分類の精度監査（2026-12-05）
+
+- PR #179：Draft／未マージ。URL：https://github.com/dr-kuronekoGC/rpgmaker-daily-report/pull/179
+- branch：`audit/review-corpus-benchmark-20261205`
+- 目的：PRE台帳570件を使った読み取り専用のshadow audit。実運用分類ロジック、収集、Slack、PRE判断、Archive、Notionは変更しない。
+- Classification Audit #374（Run ID `47504583817`）：success。正規化テスト、open queue audit、全570件のclassifier再評価、既存classification auditが成功。
+- 570件すべてArchiveに結合。現行classifier再評価結果：resource_candidate 197／not_resource 165／uncertain 208。
+- 人手レビュー記録から作った弱い参照ラベルは positive 136／negative 97／unscored/manual 337。不一致116件。これらはgold labelではなく、precision／recallは算出していない。
+- 主な観察：negative referenceに対するcandidate 48件はタイトル・カテゴリのみで判断された可能性がある。positive referenceに対するuncertain 66件は多言語のタイトル情報不足の可能性がある。本文テキストはArchiveに保存されていない。
+- PRE-00014は人手メモが「ゲーム紹介」とする一方、ArchiveのDeviantArt説明文はasset pack公開と記載。元ページを再確認するまで自動判定を変えない。
+- PRE-00526は2026-10 Archiveに同一internal_idの重複行が2件ある。監査は1件を採用して重複を報告するだけで、Archiveを変更していない。
+- Audit-only normalizerの誤検出（「統合」→重複、「サンプル」→プレビュー、bare「削除」→削除済み、会員制限→未利用可能等）を修正し、回帰テストを追加。runtime分類ロジックには影響しない。
+
 ## 次の作業
 1. PR #178はSquash merge済み。追加作業なし。
 2. PRE-00565／00568は公開情報が得られるまで保留。

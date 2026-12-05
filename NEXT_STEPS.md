@@ -2,6 +2,15 @@
 
 最終更新：2026-12-05 JST
 
+## 現在の精度監査（PR #179・Draft）
+
+- PR #179「Audit full reviewed PRE corpus without changing collection behavior」：Draft／未マージ。branch `audit/review-corpus-benchmark-20261205`。
+- Classification Audit #374（Run ID `47504583817`）：success。正規化テスト、open review queue監査、570件の分類再評価、既存classification auditまで全step成功。
+- 570件すべてArchiveに結合。Classifier出力は resource_candidate 197／not_resource 165／uncertain 208。人手メモ由来の弱い参照ラベルとの不一致116件。これは正解ラベルではないため、適合率・再現率とは呼ばない。
+- PRE-00014は人手メモとArchiveの説明文が食い違う。PRE-00002／00043等はタイトル語だけでplugin候補になった可能性があり、本文確認が必要。
+- PRE-00526が2026-10 Archiveに同一internal_idで2行あることを検出。Archiveは変更せず、データ整合性の別課題として保留。
+- 変更は監査専用。PR #179はマージしない。ユーザーの確認後に次段階を決める。
+
 ## 次に行うこと
 1. **PR #178は完了。** 2026-12-05にSquash merge済み（merge commit `3c57caed3e5081ec16961d77c70a60153c40dda1`）。merge直前のhead `3100e1445c8166dee87894986433e8b3d230f163` に対するClassification Audit #369／Engine Backfill Audit #67は両方success。
 2. **Hakuen Studioの更新確認は完了。** Plugin Manager Editor 1.2.0、Faces Reaction 2.1.0と互換性注記はいずれも既存製品の更新情報。新規製品ではないためPRE登録しない。Archive indexにはクリエイターページのみあり、個別製品URLは未登録。Source Check署名変化との因果関係は未確定。

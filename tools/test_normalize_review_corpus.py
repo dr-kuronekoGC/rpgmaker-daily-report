@@ -159,6 +159,54 @@ class NormalizeReviewCorpusTests(unittest.TestCase):
         self.assertEqual(result["audit_recommendation"], "include_candidate")
         self.assertIn("developer_tool", result["purpose_labels"])
 
+    def test_integrated_framework_is_not_mistaken_for_duplicate(self):
+        result = normalize(item(
+            "[MZ] Advanced Farm System — 80+ Integrated Plugins & Visual Editor [WIP]",
+            "RPG Maker MZ用のプラグイン。80以上の連携プラグインを備える統合フレームワーク。",
+            decision="plugin",
+        ))
+        self.assertEqual(result["audit_recommendation"], "include_candidate")
+        self.assertNotIn("duplicate_or_reminder", result["purpose_labels"])
+
+    def test_sample_included_with_real_asset_is_not_preview_only(self):
+        result = normalize(item(
+            "Tilesets Interior para RMVX/Ace",
+            "タイルセット＋キャラクターセット。サンプルを含むが、主として素材。",
+            decision="confirmed",
+        ))
+        self.assertEqual(result["audit_recommendation"], "include_candidate")
+
+    def test_developer_tool_is_not_excluded_only_for_not_being_an_asset(self):
+        result = normalize(item(
+            "[Tool] Browser-based .rmmzsave editor",
+            "セーブデータを調整・編集できる無料ツール。素材そのものではないが、制作支援ツールとして採用。",
+            decision="confirmed",
+        ))
+        self.assertEqual(result["audit_recommendation"], "include_candidate")
+        self.assertIn("developer_tool", result["purpose_labels"])
+
+    def test_source_body_fetch_failure_with_independent_context_is_not_unavailable(self):
+        result = normalize(item(
+            "[BF Project] Playing card sprites",
+            "素材ではなくゲームの紹介。リンク先の本文確認を試みたが取得できなかったため、ユーザーの確認に基づき除外。",
+        ))
+        self.assertEqual(result["audit_recommendation"], "exclude_showcase")
+
+    def test_access_restriction_is_not_treated_as_deleted(self):
+        result = normalize(item(
+            "[MZ] Tile Set",
+            "会員限定で内容・配布物を確認できない。アクセス制限であり、リンク切れ・削除とは区別する。",
+        ))
+        self.assertEqual(result["audit_recommendation"], "needs_review")
+        self.assertIn("access_restricted", result["flags"])
+
+    def test_note_saying_record_was_not_deleted_is_not_unavailable(self):
+        result = normalize(item(
+            "A pack of music theory books",
+            "RPG Maker向け素材ではないが参考資料として保持。記録は削除せず、配布リンクはHTTP 404。",
+        ))
+        self.assertNotEqual(result["audit_recommendation"], "exclude_unavailable")
+
 
 if __name__ == "__main__":
     unittest.main()

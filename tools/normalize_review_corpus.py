@@ -17,8 +17,9 @@ LEDGER_PATH = Path("data/review/classification_review.json")
 
 PAID_RE = re.compile(r"有料|販売|販売の案内|販売のお知らせ|paid|price|\$\s?\d", re.I)
 TEMP_PROMO_RE = re.compile(r"タイムセール|時間限定|期間限定|タイムセール|割引|セール|抽選プレゼント|プレゼント|giveaway", re.I)
-UNAVAILABLE_RE = re.compile(r"削除|取得できなかった|判定不能|本文を確認できない|unavailable|deleted", re.I)
-DUPLICATE_RE = re.compile(r"重複|既出|リマインド|同じ内容|統合|duplicate", re.I)
+UNAVAILABLE_RE = re.compile(r"投稿削除済み|投稿が削除|削除されており|削除されている|素材が削除|掲載素材が削除|deleted|removed", re.I)
+ACCESS_RE = re.compile(r"会員限定|会員登録.{0,12}必要|ログイン.{0,12}必要|アクセス制限|HTTP\s*403|HTTP\s*429|read timeout", re.I)
+DUPLICATE_RE = re.compile(r"重複|既出|リマインド|同じ内容|duplicate", re.I)
 PERSONAL_RE = re.compile(r"個人的な好み|個人的な判断|編集方針|ユーザー判断|ユーザー確認", re.I)
 COPYRIGHT_RE = re.compile(r"著作権|版権|copyright|dragon ball|lego", re.I)
 DISCUSSION_RE = re.compile(r"質問|相談|雑談|議論|話題・議論|情報共有", re.I)
@@ -43,10 +44,11 @@ NO_DELIVERABLE_RE = re.compile(
     re.I,
 )
 SHOWCASE_RE = re.compile(r"自作ゲーム|自作作品の紹介|ゲームの紹介|ゲームシステムの紹介|システムの紹介|自作ゲームの画面|スクリーンショット|制作過程|進捗紹介|制作状況|紹介動画|プラグイン紹介のムービー|ムービー|show my process|process for making|development process|workflow video|playthru|showcase", re.I)
-PREVIEW_RE = re.compile(r"サンプル表示|サンプル画面|サンプル|プレビュー|素材そのものではない", re.I)
+PREVIEW_RE = re.compile(r"サンプル表示|サンプル画面|プレビュー", re.I)
 OFFICIAL_RE = re.compile(r"公式情報|公式.*更新|official", re.I)
 TOOL_RE = re.compile(r"制作支援ツール|ツールとして採用|dev tools|save files|save-file|logic builder|tool", re.I)
 DELIVERABLE_RE = re.compile(r"素材|プラグイン|タイルセット|キャラクターセット|音素材|効果音|キャラクター素材|キャラセット|有料|無料プラグイン", re.I)
+POSITIVE_DECISIONS = {"confirmed", "plugin"}
 
 
 def normalize(item: dict[str, Any]) -> dict[str, Any]:
@@ -87,6 +89,11 @@ def normalize(item: dict[str, Any]) -> dict[str, Any]:
         recommendation = "needs_review"
         rationale = "言語などの理由で内容を確認できないことは、対象外である根拠にはならないため、個別確認を要する。"
         flags.append("language_review")
+    elif ACCESS_RE.search(text):
+        purpose.append("access_restricted_or_fetch_incomplete")
+        recommendation = "needs_review"
+        rationale = "ログイン・会員制限・HTTP障害などで本文または配布先を確認できない。削除・不存在とは区別し、独立した根拠がない限り自動除外しない。"
+        flags.append("access_restricted")
     elif DISCUSSION_RE.search(text) and not POSITIVE_DELIVERABLE_RE.search(note):
         purpose.append("question_discussion_or_chat")
         recommendation = "exclude_discussion"
@@ -110,7 +117,7 @@ def normalize(item: dict[str, Any]) -> dict[str, Any]:
         rationale = "サンプル・プレビューのみと記録され、実際の配布物が確認されていない。"
     elif OFFICIAL_RE.search(text):
         purpose.append("official_or_product_update")
-        recommendation = "include_candidate" if decision == "confirmed" else "needs_review"
+        recommendation = "include_candidate" if decision in POSITIVE_DECISIONS else "needs_review"
         rationale = "公式・製品更新情報の候補。具体的な更新内容と継続的な有用性を確認する。"
     elif PAID_RE.search(text) and decision == "not_applicable":
         purpose.append("paid_product_or_store_listing")
@@ -124,11 +131,11 @@ def normalize(item: dict[str, Any]) -> dict[str, Any]:
         flags.append("promotion_persistence_check")
     elif TOOL_RE.search(text):
         purpose.append("developer_tool")
-        recommendation = "include_candidate" if decision == "confirmed" else "needs_review"
+        recommendation = "include_candidate" if decision in POSITIVE_DECISIONS else "needs_review"
         rationale = "汎用的な制作支援ツールの候補。無料・有料ではなく、利用可能なツールの実体を確認する。"
     elif DELIVERABLE_RE.search(text):
         purpose.append("asset_plugin_or_product")
-        recommendation = "include_candidate" if decision == "confirmed" else "needs_review"
+        recommendation = "include_candidate" if decision in POSITIVE_DECISIONS else "needs_review"
         rationale = "素材・プラグイン・商品情報の候補。既存の詳細分類と実際の配布・販売先を確認する。"
     else:
         purpose.append("unclear_or_other")
