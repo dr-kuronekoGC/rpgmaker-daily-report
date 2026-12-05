@@ -3,51 +3,43 @@
 最終更新：2026-12-05 JST
 
 ## プロジェクト概要
-RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ通知するBOT。PRE確認台帳はGitHubを正本とし、Notionは確認状況の同期・閲覧に使う。公開・採用判断は自動化せず、ユーザーが行う。
+RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ通知するBOT。PRE確認台帳の正本はGitHub、Notionは確認状況の同期・閲覧用。採用・公開判断は自動化しない。
 
 ## 現在の状態
-
-- **PR #175**：2026-12-04にSquash merge済み。管理MDを簡素化し、旧版を `docs/archive/management-md-2026-12-04/` に保存、`HANDOFF.md` を追加。
-- **次のPRE番号**：570
-- **PRE-00568**：RPG Maker Union「[Спрайты] Динь-Динь [MV/MZ]」。Auto-screen Run #81で確認待ち（本文未取得、採否・分類未確定）。
-- **PRE-00569**：Sang Hendrix「RPG Maker Action Combat」Version 2.0.1更新。MZ／battle。11/30公開の更新版ZIP（82 MB）、価格39.99 USD以上を確認。ライセンス・商用利用・クレジット条件は未確認。ユーザー確認によりpluginとして採用・登録済み。
-- **確認待ちPRE**：PRE-00565とPRE-00568。00565はログイン必須、00568は本文未取得。いずれも採否・分類を確定せずopenを維持。
-- **PRE-00564**：MZプラグイン／map_events。無料デモを確認。フル版価格・ライセンス等は未確認。
-- **PRE-00566**：MZ自動戦闘プラグイン／battle。本文・価格・ライセンス・依存関係・実機動作は未確認。
-- **PRE-00567**：MZ戦闘加速プラグイン／battle。取得にフォーラム内5星屑ポイントが必要なため有料扱い。現金価格・ライセンス等は未確認。
+- **main**：`311e709d592be02397e7d64ce2f48cee568b3b13`（PR #177 merge後、Daily Report #285の更新を含む）
+- **Open PR**：#178「Refresh handoff and record PRE-00568 member-only access」。未マージ。最新mainを取り込んで再検証中。マージしない。
+- **次のPRE番号**：571
+- **PRE-00570**：RPG Maker Guild「Advanced Farm System (AFS)」。ユーザー判断でMZ用プラグインとして採用・登録。農業／生活シミュレーション向け80以上の連携プラグインとビジュアルエディターを含む統合フレームワーク。**開発中・未リリース**。無料デモは計画段階。商用フレームワーク予定だが、価格・ライセンス・商用利用・クレジット条件は未確認。
+- **PRE-00568**：RPG Maker Union「[Спрайты] Динь-Динь [MV/MZ]」。ユーザー確認で本文閲覧に会員登録が必要。HTTP 200はページ到達性のみで本文確認を意味しない。採否・分類未確定、openを維持。
+- **PRE-00565**：Project1「MZ脚本调用大全（MV可用）」。ログイン必須で本文未確認。採否・分類未確定、openを維持。
+- **PRE-00569**：Sang Hendrix「RPG Maker Action Combat」Version 2.0.1更新。MZ／plugin／battle。ユーザー判断で採用・登録済み。39.99 USD以上。ライセンス等は未確認。
+- **PRE-00564／00566／00567**：ユーザー判断の反映済み。Notion「済」を確認済み。
 
 ## 直近の定期実行
+| Workflow | Run | 結果 |
+|---|---:|---|
+| Daily Report | #285 | success。Slack投稿HTTP 200、pending保存成功 |
+| Notion PRE Review Sync | #228 | success。PRE-00569ページ作成・「済」反映をログで確認 |
+| Auto-screen Open Review Items | #81 | success。PRE-00568はbody_unverified |
 
-| 対象 | 実行 | 結果 |
-|---|---|---|
-| Daily Report | Run #284（12/05 02:53 JST） | success |
-| Notion PRE Review Sync | Run #227（12/05 07:03 JST） | success。定期同期 |
+PRE-00570のNotion反映は次回の通常同期で確認する。手動Syncは行わない。Notionの「済」は同期状態であり、採用判断とは別。
 
-Notionの読み取り確認では、PRE-00564・00566・00567は「済」、PRE-00565は「未確認」。PRE-00568／00569の個別反映は未確認。定期同期を利用し、手動Syncは行わない。
-
-## Source Checkの直近状況
-
-Run #282では監視対象7サイト中6サイトを確認し、3サイトでページ変化、3サイトで変化なし、1サイトで取得失敗。手動確認用5サイトは監視対象外のまま維持。
-
-- **Atelier RGSS / Moghunter**：ページ変化を検知。今回の調査ではページ本文を取得できず、変化内容は未確認。
-- **Sang Hendrix**：ページ変化を検知。現行DevlogでRPG Maker Action Combat Version 2.0.1（11/30）の調整・不具合修正と、基本攻撃・3連コンボのチュートリアル（12/02）を確認。既存プラグインの更新情報であり、新規プラグイン発売とは区別する。PRE-00569として登録済み。
-- **GameDevMarket**：ページ変化を検知。2Dカテゴリの現行商品一覧は確認できたが、今回追加された商品は特定できず。
-- **Hakuen Studio**：GitHub Actionsからの取得はHTTP 429。取得障害として扱い、閉鎖・コンテンツ不存在とは判断しない。
-- KageDesu Workshop、DK Plugins、Maker Devs、RPG Refuge、New RPG Projectは手動確認用。監視設定・参考サイト一覧を維持する。
-
-Source Checkはページ署名（ハッシュ）を保存する方式で、過去ページの本文スナップショットや差分は保存していない。ページ変化の正確な差分を後から復元できない場合がある。ページ変化だけで新規リリースと断定しない。
+## Source Check・取得状況
+- Daily Report #285のSource Check：7対象中6確認、ページ変化2、取得失敗1。
+- **Atelier RGSS / Moghunter**：ページ変化あり。本文・差分未確認。
+- **Hakuen Studio**：ページ変化あり。公開情報ではPlugin Manager Editor 1.2.0、Faces Reaction 2.1.0等の更新を確認。ただしSource Checkの署名変化の原因と個別更新の因果関係は未確定。既存Archiveとの重複照合が必要。
+- **Sang Hendrix**：HTTP 429。不存在・閉鎖とは判断しない。
+- **Oniromancie**：Source Health PARTIAL。41件中40件成功、1件が30秒read timeout。単発のため次回定期実行を観察し、現時点でコード変更しない。
+- その他の監視対象は定期Runのログを参照。手動確認用サイトの設定は維持。
 
 ## 重要な参照先
-
-- `NEXT_STEPS.md`：現在の作業順。完了済みの作業は残さない。
-- `DECISIONS.md`：継続適用する設計・運用ルール。
-- `HANDOFF.md`：次のチャットへ渡す短い申し送り。
-- `docs/OPERATIONS.md`：Actions、Source Health、障害時の運用手順。
-- `docs/archive/management-md-2026-12-04/`：整理前の管理MD原本。過去の経緯を調べる場合のみ参照。
+- `NEXT_STEPS.md`：現在の作業順
+- `DECISIONS.md`：継続適用する運用ルール
+- `HANDOFF.md`：次チャット用の申し送り
+- `docs/OPERATIONS.md`：Actions・Source Healthの運用
+- `docs/archive/management-md-2026-12-04/`：整理前の管理MD原本
 
 ## 更新ルール
-
-- ここには「今の状態」だけを書く。日々の詳細な作業ログを積み上げない。
-- 完了した履歴は必要に応じてアーカイブへ移す。古い状態・件数・PR情報を現在の状態として再利用しない。
-- Open PRやmainの最新SHAはGitHubで都度確認し、固定記載を最新状態と誤認しない。
-- 状態を更新するときは、mainとOpen PRを分け、Actions実行結果やデータ実態を確認してから記録する。
+- ここには現状のみを書く。完了履歴を積み上げない。
+- mainとPRブランチを分け、Actions・Notion実データを確認して記録する。
+- 手動Workflow、Slack送信、Notion手動Sync、merge、データ変更・削除は明示許可なしに行わない。
