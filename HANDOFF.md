@@ -24,15 +24,21 @@
 - Daily Report #285：success。Slack投稿HTTP 200、pending保存成功。
 - Notion PRE Review Sync #228：success。PRE-00569作成・「済」反映。
 - Auto-screen Open Review Items #81：success。PRE-00568 body_unverified。
-- Source Check #285：7対象中6確認、変化2、失敗1。Atelier RGSS / Moghunterの差分未確認。Hakuen Studioはページ変化あり、複数の既存プラグイン更新情報を確認したが、署名変化との因果関係は未確定。Sang HendrixはHTTP 429。
+- Source Check #285：7対象中6確認、変化2、失敗1。Atelier RGSS / Moghunterの差分未確認。Hakuen Studioはページ変化あり。公開情報でPlugin Manager Editor 1.2.0（11/27）、Faces Reaction 2.1.0（11/24）とFaces Reactionの互換性注記（11/27）を確認。いずれも既存製品の更新で、新規製品候補としてPRE登録しない。Archive indexはクリエイターページのみ登録し、個別製品URLは未登録。Source Check署名変化との因果関係は未確定。Sang HendrixはHTTP 429。
 - Oniromancie Source Health：PARTIAL、41件中40件成功、1件timeout。次回定期実行で再発を観察。
 
+## PR #178の検証結果
+- 最新head：`c9d8ee87cacd47b448b21b82383acacf63dc5dce`。Baseはmain `311e709d592be02397e7d64ce2f48cee568b3b13`。Open／未マージ。
+- Classification Audit #365：success。review corpus normalizer、open review queue audit、既存classification auditを含む全step成功。
+- Engine Backfill Audit #63：success。既存Archive監査とbackfill preview作成を含む全step成功。履歴Archiveへの書き込みは行っていない。
+- 監査対象head時点でPRE-00570の採用登録とPRE番号571を検証済み。PRは引き続き未マージ。
+
 ## 次の作業
-1. PR #178の差分とClassification Auditを確認。未マージのまま維持し、マージはユーザーの明示依頼を待つ。
-2. Hakuen Studioの更新情報を既存Archiveと照合し、重複しない新規候補だけを提示。
-3. PRE-00565／00568は公開情報が得られるまで保留。
-4. 次回通常Notion同期でPRE-00570の反映を読み取り確認。手動Syncなし。
-5. 次回scheduled runでSang Hendrixの429とOniromancie timeoutの再発を観察。
+1. PR #178は監査成功済み。未マージのまま維持し、Squash mergeはユーザーの明示依頼を待つ。
+2. PRE-00565／00568は公開情報が得られるまで保留。
+3. 次回通常Notion同期でPRE-00570の反映を読み取り確認。手動Syncなし。
+4. 次回scheduled runでSang Hendrixの429とOniromancie timeoutの再発を観察。
+5. Atelier RGSS / Moghunterの差分は公開情報取得時に再確認。
 
 ## 最重要ルール
 - mainとPRブランチを混同しない。PRのbase／head／差分／CIを確認する。
@@ -43,4 +49,4 @@
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの管理MD、Open PR、Actions最新状態を確認してください。main SHAは申し送り時点で `311e709d592be02397e7d64ce2f48cee568b3b13`。PR #178は `docs/refresh-handoff-after-pr177-20261205` で最新main基点に更新中、未マージです。PRE-00570「Advanced Farm System (AFS)」はユーザー判断でMZ用pluginとして採用・登録済みですが、開発中・未リリース、無料デモも計画段階です。価格・ライセンス等は未確認。次のPRE番号は571。PRE-00565（ログイン必須）とPRE-00568（会員登録必須）は本文未確認のためopenを維持し、アクセス制限を回避しないでください。PRE-00570のNotion反映は次回通常同期で読み取り確認し、手動Syncはしないでください。Daily Report #285とNotion Sync #228はsuccess。Source Check #285ではHakuen Studioの更新情報の重複照合、Atelier RGSSの差分未確認、Sang Hendrixの429、Oniromancieの単発timeoutを継続確認してください。merge・手動Workflow・Slack送信・データ削除等は明示許可なしに行わず、mainとPRを分けて作業してください。
+RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの管理MD、Open PR、Actions最新状態を確認してください。main SHAは申し送り時点で `311e709d592be02397e7d64ce2f48cee568b3b13`。PR #178は `docs/refresh-handoff-after-pr177-20261205` で最新main基点に更新中、未マージです。PRE-00570「Advanced Farm System (AFS)」はユーザー判断でMZ用pluginとして採用・登録済みですが、開発中・未リリース、無料デモも計画段階です。価格・ライセンス等は未確認。次のPRE番号は571。PRE-00565（ログイン必須）とPRE-00568（会員登録必須）は本文未確認のためopenを維持し、アクセス制限を回避しないでください。PRE-00570のNotion反映は次回通常同期で読み取り確認し、手動Syncはしないでください。Daily Report #285とNotion Sync #228はsuccess。PR #178 headのClassification Audit #365／Engine Backfill Audit #63もsuccess。Source Check #285ではHakuen Studioの更新情報の重複照合、Atelier RGSSの差分未確認、Sang Hendrixの429、Oniromancieの単発timeoutを継続確認してください。merge・手動Workflow・Slack送信・データ削除等は明示許可なしに行わず、mainとPRを分けて作業してください。
