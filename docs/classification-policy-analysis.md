@@ -1,4 +1,16 @@
-# Classification Policy Analysis (106 reviewed PRE items)
+# Classification Policy Analysis (review corpus; updated 2026-12-05)
+
+## Current ledger snapshot (2026-12-05)
+
+The current PRE ledger contains **570 entries**: 568 resolved and 2 open (PRE-00565 and PRE-00568). The previously cited 106 entries were the initial analysis sample, not the current ledger size.
+
+- Human decision values: `not_applicable` 410, `confirmed` 112, `plugin` 23, `exclude` 22, `reviewed` 1, unset 2.
+- Stored detailed-classification status: `needs_review` 561, `reviewed` 4, `confirmed` 5.
+- Stored classification confidence: `unknown` 481, `low` 41, `medium` 29, `high` 19.
+
+These are inventory counts, **not precision/recall measurements**. The decision labels are not equivalent to binary resource labels, and detailed taxonomy confidence is not the same as confidence that a post is worth collecting.
+
+All 570 PRE IDs can be joined to an Archive entry. However, source evidence is sparse: the matched Archive entries contain a description for 27 items, source tags for 25, and tags for 27; no stored body text is present. Most historical items therefore cannot be re-evaluated with the same evidence that may have been available at collection time. The audit must expose missing evidence rather than treat it as negative evidence.
 
 ## Purpose
 
@@ -127,3 +139,16 @@ A post may be excluded as a future-only release notice only when the text explic
 Generic development-progress wording is not equivalent to a release announcement. Phrases such as "currently in development", "still in development", "under development", "in development", "開発中", "制作中", "en desarrollo", and "в разработке" do not trigger pending-release exclusion on their own. A current Lite/free version, a reachable paid product listing, or a candidate delivery link that cannot be conclusively checked protects the item from automatic exclusion. An unavailable source body is never evidence that no deliverable exists.
 
 The runtime audit records the pending-release signal and live product-listing signal separately. Storefront recognition is limited to reachable, item-specific paths on known product hosts; a generic storefront homepage is not sufficient. These rules affect only future auto-screen suggestions and do not retroactively change resolved PRE decisions.
+
+## First corpus audit findings (2026-12-05)
+
+A read-only review of the full 570-entry ledger identified several weaknesses in the audit-only review-note normalizer. The normalizer is not the production classifier, but its output is used to organize historical examples; false labels here would contaminate any later benchmark.
+
+- The duplicate pattern matched the generic word `統合`, so PRE-00570's `統合フレームワーク` could be mislabeled as a duplicate. Duplicate detection must rely on explicit duplicate/reminder wording.
+- The preview pattern matched generic `サンプル` and `素材そのものではない`. This could mislabel PRE-00004 (a real tileset collection that includes samples), PRE-00141 (a free music distribution thread with samples), and PRE-00091 (a developer tool that is not an asset but is explicitly in scope).
+- The unavailable pattern matched bare `削除`, including wording such as `記録は削除せず` in PRE-00504. It also conflated inaccessible source text with deleted content.
+- Access restrictions, failed page fetches, and deletion are separate states. A failed fetch or login/member gate is not proof that the content is absent; a separate public source or user confirmation may still establish the post's purpose.
+
+The audit-only normalizer was narrowed accordingly and regression cases were added. Access-restricted or incomplete-fetch examples now remain in manual review; only explicit deletion wording is treated as unavailable. These changes do not alter runtime collection, Slack reporting, PRE decisions, or Archive data.
+
+The full-corpus classifier audit is generated in shadow mode by `tools/audit_review_corpus_classifier.py`. It supplies only source-side fields to the current classifier, deliberately excludes human review notes and decisions from classifier input, and reports disagreements against weak reference groups. Those groups are derived from review notes and are **not a gold-standard test set**. Do not publish precision/recall figures from this audit without a separately verified, representative human-labeled sample.
