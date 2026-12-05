@@ -59,6 +59,16 @@ jobs:
           path: normalized_review_corpus.json
           if-no-files-found: error
 
+      - name: Audit current classifier against reviewed PRE corpus (read-only)
+        run: python tools/audit_review_corpus_classifier.py
+
+      - name: Upload reviewed PRE classifier audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-pre-classifier-audit
+          path: review_corpus_classifier_audit.json
+          if-no-files-found: error
+
       - name: Run existing classification audit
         env:
           PYTHONPATH: .
