@@ -3,7 +3,7 @@
 最終更新：2026-12-05 JST
 
 ## 次に行うこと
-1. **PR #178の最新確認済みheadの監査は完了。** head `e927a01d42902ce3d685086c8ab5fec46729d835` に対するClassification Audit #366／Engine Backfill Audit #64は両方success。PRはOpen／未マージのまま維持し、Squash mergeはユーザーの明示依頼を待つ。
+1. **PR #178は完了。** 2026-12-05にSquash merge済み（merge commit `3c57caed3e5081ec16961d77c70a60153c40dda1`）。merge直前のhead `3100e1445c8166dee87894986433e8b3d230f163` に対するClassification Audit #369／Engine Backfill Audit #67は両方success。
 2. **Hakuen Studioの更新確認は完了。** Plugin Manager Editor 1.2.0、Faces Reaction 2.1.0と互換性注記はいずれも既存製品の更新情報。新規製品ではないためPRE登録しない。Archive indexにはクリエイターページのみあり、個別製品URLは未登録。Source Check署名変化との因果関係は未確定。
 3. **Atelier RGSS / Moghunterは未確認を維持する。** ページ変化の本文・差分が取得できる公開情報を待つ。
 4. **PRE-00565とPRE-00568は保留を維持する。** 00565はログイン必須、00568は会員登録必須で本文未確認。アクセス制限を回避せず、公開根拠が得られる場合のみ再評価する。
