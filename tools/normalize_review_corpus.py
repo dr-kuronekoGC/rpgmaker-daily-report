@@ -131,11 +131,11 @@ def normalize(item: dict[str, Any]) -> dict[str, Any]:
         flags.append("promotion_persistence_check")
     elif TOOL_RE.search(text):
         purpose.append("developer_tool")
-        recommendation = "include_candidate" if decision == "confirmed" else "needs_review"
+        recommendation = "include_candidate" if decision in POSITIVE_DECISIONS else "needs_review"
         rationale = "汎用的な制作支援ツールの候補。無料・有料ではなく、利用可能なツールの実体を確認する。"
     elif DELIVERABLE_RE.search(text):
         purpose.append("asset_plugin_or_product")
-        recommendation = "include_candidate" if decision == "confirmed" else "needs_review"
+        recommendation = "include_candidate" if decision in POSITIVE_DECISIONS else "needs_review"
         rationale = "素材・プラグイン・商品情報の候補。既存の詳細分類と実際の配布・販売先を確認する。"
     else:
         purpose.append("unclear_or_other")
