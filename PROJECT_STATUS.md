@@ -6,8 +6,8 @@
 RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ通知するBOT。PRE確認台帳の正本はGitHub、Notionは確認状況の同期・閲覧用。採用・公開判断は自動化しない。
 
 ## 現在の状態
-- **main**：`311e709d592be02397e7d64ce2f48cee568b3b13`（PR #177 merge後、Daily Report #285の更新を含む）
-- **Open PR**：#178「Refresh handoff and record PRE-00568 member-only access」。baseはmain `311e709d592be02397e7d64ce2f48cee568b3b13`。未マージ。最新head `e927a01d42902ce3d685086c8ab5fec46729d835` のClassification Audit #366／Engine Backfill Audit #64は両方success。マージしない。
+- **main**：PR #178を2026-12-05にSquash merge済み（merge commit `3c57caed3e5081ec16961d77c70a60153c40dda1`）。
+- **PR #178**：2026-12-05にSquash merge済み。最新head `3100e1445c8166dee87894986433e8b3d230f163` のClassification Audit #369／Engine Backfill Audit #67は両方success。
 - **次のPRE番号**：571
 - **PRE-00570**：RPG Maker Guild「Advanced Farm System (AFS)」。ユーザー判断でMZ用プラグインとして採用・登録。農業／生活シミュレーション向け80以上の連携プラグインとビジュアルエディターを含む統合フレームワーク。**開発中・未リリース**。無料デモは計画段階。商用フレームワーク予定だが、価格・ライセンス・商用利用・クレジット条件は未確認。
 - **PRE-00568**：RPG Maker Union「[Спрайты] Динь-Динь [MV/MZ]」。ユーザー確認で本文閲覧に会員登録が必要。HTTP 200はページ到達性のみで本文確認を意味しない。採否・分類未確定、openを維持。
