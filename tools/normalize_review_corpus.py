@@ -48,6 +48,7 @@ PREVIEW_RE = re.compile(r"サンプル表示|サンプル画面|プレビュー"
 OFFICIAL_RE = re.compile(r"公式情報|公式.*更新|official", re.I)
 TOOL_RE = re.compile(r"制作支援ツール|ツールとして採用|dev tools|save files|save-file|logic builder|tool", re.I)
 DELIVERABLE_RE = re.compile(r"素材|プラグイン|タイルセット|キャラクターセット|音素材|効果音|キャラクター素材|キャラセット|有料|無料プラグイン", re.I)
+POSITIVE_DECISIONS = {"confirmed", "plugin"}
 
 
 def normalize(item: dict[str, Any]) -> dict[str, Any]:
@@ -116,7 +117,7 @@ def normalize(item: dict[str, Any]) -> dict[str, Any]:
         rationale = "サンプル・プレビューのみと記録され、実際の配布物が確認されていない。"
     elif OFFICIAL_RE.search(text):
         purpose.append("official_or_product_update")
-        recommendation = "include_candidate" if decision == "confirmed" else "needs_review"
+        recommendation = "include_candidate" if decision in POSITIVE_DECISIONS else "needs_review"
         rationale = "公式・製品更新情報の候補。具体的な更新内容と継続的な有用性を確認する。"
     elif PAID_RE.search(text) and decision == "not_applicable":
         purpose.append("paid_product_or_store_listing")
