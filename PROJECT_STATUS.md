@@ -7,6 +7,7 @@ RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ
 
 ## 現在の状態
 - **main**：PR #178を2026-12-05にSquash merge済み（merge commit `3c57caed3e5081ec16961d77c70a60153c40dda1`）。
+- **PR #179**：全570件のPRE台帳を対象にした読み取り専用の精度監査をDraftで提出。branch `audit/review-corpus-benchmark-20261205`。Classification Audit #374 success。実運用の分類・収集・Slack・PRE・Archiveは変更していない。
 - **PR #178**：2026-12-05にSquash merge済み。最新head `3100e1445c8166dee87894986433e8b3d230f163` のClassification Audit #369／Engine Backfill Audit #67は両方success。
 - **次のPRE番号**：571
 - **PRE-00570**：RPG Maker Guild「Advanced Farm System (AFS)」。ユーザー判断でMZ用プラグインとして採用・登録。農業／生活シミュレーション向け80以上の連携プラグインとビジュアルエディターを含む統合フレームワーク。**開発中・未リリース**。無料デモは計画段階。商用フレームワーク予定だが、価格・ライセンス・商用利用・クレジット条件は未確認。
