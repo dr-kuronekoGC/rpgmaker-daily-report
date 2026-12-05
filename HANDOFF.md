@@ -28,10 +28,10 @@
 - Oniromancie Source Health：PARTIAL、41件中40件成功、1件timeout。次回定期実行で再発を観察。
 
 ## PR #178の検証結果
-- 最新head：`c9d8ee87cacd47b448b21b82383acacf63dc5dce`。Baseはmain `311e709d592be02397e7d64ce2f48cee568b3b13`。Open／未マージ。
-- Classification Audit #365：success。review corpus normalizer、open review queue audit、既存classification auditを含む全step成功。
-- Engine Backfill Audit #63：success。既存Archive監査とbackfill preview作成を含む全step成功。履歴Archiveへの書き込みは行っていない。
-- 監査対象head時点でPRE-00570の採用登録とPRE番号571を検証済み。PRは引き続き未マージ。
+- 2026-12-05に確認したhead：`e927a01d42902ce3d685086c8ab5fec46729d835`。Baseはmain `311e709d592be02397e7d64ce2f48cee568b3b13`。PRはOpen／未マージ。
+- Classification Audit #366（Run ID `47501176006`）：success。依存関係導入、レビューコーパス正規化テスト、open review queue監査、既存classification audit、成果物アップロードを含む全step成功。
+- Engine Backfill Audit #64（Run ID `47501175999`）：success。テスト、既存Archive監査、backfill preview作成・アップロードを含む全step成功。履歴Archiveへの書き込みは行っていない。
+- 上記2つのAuditはhead `e927a01d...` に対する結果。今回の申し送り修正コミット後は新headに対するAuditが再実行されるため、最終状態を再確認する。
 
 ## 次の作業
 1. PR #178は監査成功済み。未マージのまま維持し、Squash mergeはユーザーの明示依頼を待つ。
@@ -49,4 +49,4 @@
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの管理MD、Open PR、Actions最新状態を確認してください。main SHAは申し送り時点で `311e709d592be02397e7d64ce2f48cee568b3b13`。PR #178は `docs/refresh-handoff-after-pr177-20261205` で最新main基点に更新中、未マージです。PRE-00570「Advanced Farm System (AFS)」はユーザー判断でMZ用pluginとして採用・登録済みですが、開発中・未リリース、無料デモも計画段階です。価格・ライセンス等は未確認。次のPRE番号は571。PRE-00565（ログイン必須）とPRE-00568（会員登録必須）は本文未確認のためopenを維持し、アクセス制限を回避しないでください。PRE-00570のNotion反映は次回通常同期で読み取り確認し、手動Syncはしないでください。Daily Report #285とNotion Sync #228はsuccess。PR #178 headのClassification Audit #365／Engine Backfill Audit #63もsuccess。Source Check #285ではHakuen Studioの更新情報の重複照合、Atelier RGSSの差分未確認、Sang Hendrixの429、Oniromancieの単発timeoutを継続確認してください。merge・手動Workflow・Slack送信・データ削除等は明示許可なしに行わず、mainとPRを分けて作業してください。
+RPG Maker情報収集BOTプロジェクトの続きをお願いします。リポジトリは `dr-kuronekoGC/rpgmaker-daily-report` です。最初にmainの管理MD、Open PR、Actions最新状態を確認してください。main SHAは申し送り時点で `311e709d592be02397e7d64ce2f48cee568b3b13`。PR #178は `docs/refresh-handoff-after-pr177-20261205` で最新main基点に更新中、未マージです。PRE-00570「Advanced Farm System (AFS)」はユーザー判断でMZ用pluginとして採用・登録済みですが、開発中・未リリース、無料デモも計画段階です。価格・ライセンス等は未確認。次のPRE番号は571。PRE-00565（ログイン必須）とPRE-00568（会員登録必須）は本文未確認のためopenを維持し、アクセス制限を回避しないでください。PRE-00570のNotion反映は次回通常同期で読み取り確認し、手動Syncはしないでください。Daily Report #285とNotion Sync #228はsuccess。PR #178のhead `e927a01d...` に対するClassification Audit #366／Engine Backfill Audit #64もsuccess。申し送り修正後の最新headで再実行されたAuditを確認してください。Source Check #285ではHakuen Studioの更新情報の重複照合、Atelier RGSSの差分未確認、Sang Hendrixの429、Oniromancieの単発timeoutを継続確認してください。merge・手動Workflow・Slack送信・データ削除等は明示許可なしに行わず、mainとPRを分けて作業してください。
