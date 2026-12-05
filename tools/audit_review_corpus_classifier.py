@@ -39,9 +39,10 @@ NEGATIVE_REFERENCE = {
 }
 
 
-def load_archive_items() -> tuple[dict[str, dict[str, Any]], int]:
+def load_archive_items() -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
     by_pre_id: dict[str, dict[str, Any]] = {}
-    duplicate_ids = 0
+    archive_paths: dict[str, str] = {}
+    duplicate_records: list[dict[str, Any]] = []
     for path in sorted(ARCHIVE_DIR.glob("*.json")):
         if path.name == "archive_index.json":
             continue
@@ -60,10 +61,18 @@ def load_archive_items() -> tuple[dict[str, dict[str, Any]], int]:
                 continue
             pre_id = str(record["pre_id"])
             if pre_id in by_pre_id:
-                duplicate_ids += 1
+                duplicate_records.append({
+                    "pre_id": pre_id,
+                    "first_archive": archive_paths[pre_id],
+                    "duplicate_archive": str(path.relative_to(ROOT)),
+                    "first_internal_id": by_pre_id[pre_id].get("internal_id"),
+                    "duplicate_internal_id": record.get("internal_id"),
+                    "title": record.get("title"),
+                })
                 continue
             by_pre_id[pre_id] = record
-    return by_pre_id, duplicate_ids
+            archive_paths[pre_id] = str(path.relative_to(ROOT))
+    return by_pre_id, duplicate_records
 
 
 def reference_group(recommendation: str) -> str:
@@ -128,7 +137,7 @@ def main() -> int:
         print("[Review corpus audit] Invalid review ledger", file=sys.stderr)
         return 2
 
-    archive, duplicate_archive_ids = load_archive_items()
+    archive, duplicate_archive_records = load_archive_items()
     results = [
         audit_item(item, archive.get(str(item.get("pre_id"))))
         for item in reviews if isinstance(item, dict)
@@ -142,13 +151,33 @@ def main() -> int:
 
     disagreements = [row for row in results if row["disagreement"]]
     errors = [row for row in results if row["error"]]
+    source_fields = (
+        "title", "url", "category", "description", "source_tags",
+        "tags", "body_text", "post_body", "body", "content_text",
+    )
+    source_field_coverage = {
+        field: sum(
+            1 for row in results
+            if row["archive_source_available"]
+            and (
+                bool(archive.get(str(row["pre_id"]), {}).get(field))
+                or (
+                    isinstance(archive.get(str(row["pre_id"]), {}).get(field), list)
+                    and bool(archive.get(str(row["pre_id"]), {}).get(field))
+                )
+            )
+        )
+        for field in source_fields
+    }
     output = {
         "schema_version": 1,
         "audit_only": True,
         "ledger_item_count": len(results),
         "archive_pre_id_count": len(archive),
         "archive_match_count": sum(row["archive_source_available"] for row in results),
-        "duplicate_archive_pre_id_count": duplicate_archive_ids,
+        "duplicate_archive_pre_id_count": len(duplicate_archive_records),
+        "duplicate_archive_pre_ids": duplicate_archive_records,
+        "archive_source_field_coverage": source_field_coverage,
         "reference_method": (
             "Weak reference labels are derived from human review notes by the "
             "audit-only normalizer. They are not a gold-standard dataset; "
