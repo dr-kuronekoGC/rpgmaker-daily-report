@@ -83,6 +83,36 @@ The new `tools/audit_review_corpus_classifier.py` script:
 
 The weak reference groups are derived from review notes and are not a gold-standard labeled dataset. The resulting matrix is useful for finding cases to inspect, but **must not be presented as precision, recall, or accuracy**.
 
+## First full-corpus CI audit result
+
+Classification Audit run #374 completed successfully on branch `audit/review-corpus-benchmark-20261205`.
+
+- PRE items audited: 570.
+- Archive matches: 570 / 570.
+- Classifier execution errors: 0.
+- Recomputed resource-intent output: `resource_candidate` 197, `not_resource` 165, `uncertain` 208.
+- Weak reference groups: positive 136, negative 97, unscored/manual 337.
+- Disagreements against the weak reference groups: 116.
+
+| Weak reference group | resource_candidate | not_resource | uncertain |
+|---|---:|---:|---:|
+| Positive reference (136) | 68 | 2 | 66 |
+| Negative reference (97) | 48 | 16 | 33 |
+| Unscored/manual (337) | 81 | 147 | 109 |
+
+This table is **not an accuracy table**. It indicates where the current classifier and the note-derived audit labels disagree. The 116 disagreements require source-level adjudication; they are not 116 proven classifier errors.
+
+### What the disagreements suggest
+
+- **Potential over-candidate pattern:** 27 of the negative-reference disagreements are Reddit items. Several have broad generated categories such as `Redditプラグイン` or `Redditグラフィック素材`, while their titles are questions, discussions, or game showcases. Examples include PRE-00002 (“Hoverable Tool Tips!!!”) and PRE-00043 (“random particle effect script?”). The classifier can see a generic keyword such as `tool` or `script` without seeing the missing post body. These are good candidates for a targeted guard review, but the source text must be checked before changing runtime rules.
+- **Potential under-candidate pattern:** many positive-reference disagreements are Italian plugin posts from Rpg2S IT (27) and RPG Maker RU (17). The current classifier returns `uncertain` for many of them because the title/category alone does not provide enough explicit release evidence. This may be a source-language vocabulary gap, but missing body text is a competing explanation. Do not simply add broad Italian/Russian keywords.
+- **Conflicting evidence example:** PRE-00014's human note says it is a game introduction, while the archived DeviantArt description says “I released another asset pack” and lists RPG Maker-compatible asset formats and download destinations. This is not safe to resolve automatically; the original page and prior human decision need rechecking.
+- **Positive example:** PRE-00570 is correctly returned as `resource_candidate` with medium confidence from the plugin title/category evidence. Its WIP status and not-yet-released state remain separate editorial facts.
+
+### Archive duplicate found
+
+The Archive contains PRE-00526 twice in `data/archive/2026-10.json`. Both rows have the same internal ID, title, and plugin category, but slightly different URL slugs. The audit keeps the first row and reports the duplicate; it does not alter or merge Archive data. This should be checked as a separate data-integrity item before any future corpus-wide migration.
+
 ## Decision gates
 
 1. Inspect the audit artifact and manually adjudicate a representative sample of disagreements.
