@@ -5,7 +5,7 @@
 This is a baseline audit of the current resource-intent classifier against the reviewed PRE ledger. It is diagnostic only.
 
 - Repository: `dr-kuronekoGC/rpgmaker-daily-report`
-- Main snapshot used: `843cde467b9b93e056819d51a99614516e5047a5`
+- Main snapshot used: `393fa1caf0c73245c107d70ea109d96df4d8f85f` (same data tree as `843cde467b9b93e056819d51a99614516e5047a5`; the intervening add/remove commits leave no net file change)
 - PRE ledger: 570 entries; 568 resolved and 2 open.
 - Archive join: all 570 PRE IDs matched an Archive entry.
 - No production classifier, collection behavior, Slack report, PRE decision, Archive, seen/pending state, or Notion record is changed by this audit.
