@@ -92,11 +92,19 @@ def reference_context(review: dict[str, Any]) -> tuple[str, list[str], str | Non
     reason = None
     url = str(review.get("url") or "")
 
-    # These are navigation/profile URLs, not the underlying resource post.
-    if re.search(r"(?:[?&]do=getLastComment\b|/forum/user/\d+(?:-[^/?#]+)?(?:[/?#]|$))", url, re.I):
+    # A last-comment URL can still lead to the thread, but the captured title
+    # often becomes a date rather than the original topic title. Do not score
+    # such records from this weak metadata alone.
+    if re.search(r"[?&]do=getLastComment\b", url, re.I):
         group = "unscored_or_manual"
-        flags.append("non_content_url")
-        reason = "The stored URL points to a forum last-comment redirect or user profile, not a content post."
+        flags.append("last_comment_redirect")
+        reason = "The stored URL opens the last-comment view; the captured title may be a comment date rather than the original thread title."
+
+    # A profile page is not the resource post itself.
+    elif re.search(r"/forum/user/\d+(?:-[^/?#]+)?(?:[/?#]|$)", url, re.I):
+        group = "unscored_or_manual"
+        flags.append("user_profile_url")
+        reason = "The stored URL points to a forum user profile, not the resource post."
 
     # The historical note calls this a game showcase, but the archived source
     # description says an asset pack was released and lists compatible assets.
