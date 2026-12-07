@@ -357,7 +357,13 @@ def build_asset_metadata(
         category_for_type = "ゲーム"
     elif resource_intent == "not_resource":
         category_for_type = "その他"
-    elif _is_explicit_plugin_category(category):
+    elif (
+        _is_explicit_plugin_category(category)
+        and resource_intent == "resource_candidate"
+    ):
+        # A forum section label is source metadata, not proof that an
+        # individual post actually distributes a plugin. Require independent
+        # resource evidence before using the section label as asset type.
         category_for_type = "プラグイン"
     elif detected_category:
         category_for_type = detected_category
