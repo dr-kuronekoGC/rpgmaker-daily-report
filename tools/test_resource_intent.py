@@ -289,7 +289,7 @@ class ResourceIntentTests(unittest.TestCase):
             "title": "An update from the author",
             "category": "plugin",
             "url": "https://example.com/forum/topic",
-            "body_text": "A short announcement with no plugin details or download information.",
+            "body_text": "The author posted a short announcement.",
         })
         self.assertEqual(item["resource_intent"], "uncertain")
         self.assertEqual(item["asset_type"], ASSET_TYPE_OTHER)
