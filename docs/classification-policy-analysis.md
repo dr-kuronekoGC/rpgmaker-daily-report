@@ -1,6 +1,6 @@
 # Classification Policy Analysis (review corpus; updated 2026-12-07)
 
-## Current ledger snapshot (2026-12-05)
+## Current ledger snapshot (2026-12-07)
 
 The current PRE ledger contains **572 entries**: 568 resolved and 4 open (PRE-00565, PRE-00568, PRE-00571, and PRE-00572). The previously cited 106 entries were the initial analysis sample, not the current ledger size.
 
@@ -12,9 +12,15 @@ These are inventory counts, **not precision/recall measurements**. The decision 
 
 The full-corpus audit checks the PRE-to-Archive join for all 572 IDs and reports any unmatched or duplicate records. However, source evidence is sparse: the matched Archive entries contain a description for 27 items, source tags for 25, and tags for 27; no stored body text is present. Most historical items therefore cannot be re-evaluated with the same evidence that may have been available at collection time. The audit must expose missing evidence rather than treat it as negative evidence.
 
-## Findings from the first full-corpus audit (2026-12-05)
+## Findings from the refreshed full-corpus audit (2026-12-07)
 
-The first 570-entry run is a diagnostic baseline only. Its note-derived reference groups are weak labels, not a gold-standard dataset; the disagreement count is not a precision/recall measurement. The next refresh adds URL-shape checks for known forum navigation/profile links and explicitly withholds PRE-00014 from negative-reference scoring because its archived description conflicts with the historical review note.
+Classification Audit #382 succeeded on 572 entries. All 572 PRE IDs matched Archive entries; one duplicate Archive row for PRE-00526 was flagged without changing the data. Classifier output was resource_candidate 197, not_resource 165, and uncertain 210, with zero execution errors.
+
+The weak reference groups were positive 134, negative 96, and unscored/manual 342. The matrix contained 113 disagreements (66 positive-reference records predicted uncertain; 47 negative-reference records predicted resource_candidate). These are review leads, not proven errors or accuracy metrics.
+
+The audit withholds PRE-00014 because its historical showcase note conflicts with the archived asset-pack description. It also withholds 66 Rpg2S IT last-comment-view URLs and 67 RPG Maker RU user-profile URLs because the stored metadata does not reliably identify the original content post. These audit-only overrides do not rewrite PRE decisions.
+
+Archive descriptions are available for only 27 records, tags for 27, source_tags for 25, and stored body text for none. Missing body text must not be treated as negative evidence. See `docs/classification-benchmark-2026-12-07.md` for the complete matrix and source breakdown.
 
 ## Purpose
 
@@ -22,7 +28,7 @@ Use the full PRE ledger as a review corpus to improve classification without tur
 
 This document records findings and policy clarifications. It does not itself change runtime classification behavior.
 
-## Current corpus snapshot
+## Initial regression sample (historical)
 
 - Reviewed entries: 106
 - Open entries: 0
