@@ -93,7 +93,7 @@ def reference_context(review: dict[str, Any]) -> tuple[str, list[str], str | Non
     url = str(review.get("url") or "")
 
     # These are navigation/profile URLs, not the underlying resource post.
-    if re.search(r"(?:[?&]do=getLastComment\\b|/forum/user/\\d+(?:-[^/?#]+)?(?:[/?#]|$))", url, re.I):
+    if re.search(r"(?:[?&]do=getLastComment\b|/forum/user/\d+(?:-[^/?#]+)?(?:[/?#]|$))", url, re.I):
         group = "unscored_or_manual"
         flags.append("non_content_url")
         reason = "The stored URL points to a forum last-comment redirect or user profile, not a content post."
