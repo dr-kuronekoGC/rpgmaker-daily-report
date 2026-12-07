@@ -22,7 +22,7 @@ class ReferenceContextTests(unittest.TestCase):
             note="Audio Managerはプラグイン素材。プラグインとして扱う。",
         ))
         self.assertEqual(group, "unscored_or_manual")
-        self.assertIn("non_content_url", flags)
+        self.assertIn("last_comment_redirect", flags)
         self.assertIn("redirect", reason)
 
     def test_user_profile_url_is_not_a_positive_reference(self):
@@ -32,7 +32,7 @@ class ReferenceContextTests(unittest.TestCase):
             note="グラフィック素材として扱う。",
         ))
         self.assertEqual(group, "unscored_or_manual")
-        self.assertIn("non_content_url", flags)
+        self.assertIn("user_profile_url", flags)
         self.assertIn("profile", reason)
 
     def test_conflicting_historical_reference_is_unscored(self):
