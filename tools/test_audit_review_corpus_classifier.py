@@ -23,7 +23,7 @@ class ReferenceContextTests(unittest.TestCase):
         ))
         self.assertEqual(group, "unscored_or_manual")
         self.assertIn("last_comment_redirect", flags)
-        self.assertIn("redirect", reason)
+        self.assertIn("last-comment", reason)
 
     def test_user_profile_url_is_not_a_positive_reference(self):
         group, flags, reason = reference_context(item(
