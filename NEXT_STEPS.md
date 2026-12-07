@@ -3,10 +3,10 @@
 最終更新：2026-12-07 JST
 
 ## 次に行うこと
-1. **PR #179の監査を572件で再実行する。** main最新データを取り込み、Classification AuditのCI結果・成果物・件数・重複検出を確認する。
-2. **弱い参照ラベルの品質を確認する。** PRE-00014の矛盾、PRE-00237のlast-comment URL、PRE-00429のプロフィールURLはunscored扱いにし、歴史的なPRE判定や元データは変更しない。
-3. **CI結果をもとに監査文書を更新する。** 572件のArchive照合数、分類分布、弱い参照群、不一致数、監査フラグを記録する。不一致数を精度・再現率・誤分類数と表現しない。
-4. **監査結果を確認後、runtime classifierの改善候補を別PRに切り出す。** 現時点ではcharset等の語彙追加を含め、実運用ロジックは変更しない。
+1. **PR #179の572件監査は完了。** Classification Audit #382（Run ID `47774308284`）success。572件すべてArchiveに照合、classifier execution errors 0。
+2. **監査結果の次段階：独立検証セットを作る。** PRE-00424（CharSet配布）、PRE-00242（MZプラグインコード）など、公開ページで実物を確認できたpositive例を登録する。質問・相談・ゲーム紹介のnegative例も原文確認できるものに限定する。
+3. **runtime classifierはまだ変更しない。** 47件のnegative-reference candidateはタイトル／URL／タグの一般的なasset分類シグナルのみ。66件のpositive-reference uncertainは63件で検出証拠がなく、Archive descriptionも3件のみ。語彙を広く追加する前に本文・カテゴリ・配布証拠を照合する。
+4. **PR #179はDraftのまま維持する。** 監査専用の変更であり、マージは行わない。runtime改善は独立した別PRで提案する。
 
 ## PRE確認待ち
 - PRE-00565：ログイン必須で本文未確認。openを維持。
@@ -18,6 +18,7 @@
 - PRE-00570：Advanced Farm System (AFS)をMZ用pluginとして採用。開発中・未リリース、無料デモは計画段階、価格・ライセンス等は未確認。
 - PRE-00569：Sang Hendrix Action Combat v2.0.1をplugin／battleとして登録。価格39.99 USD以上。ライセンス等は未確認。
 - PRE-00564／00566／00567：ユーザー判断反映済み。再判定しない。
+- Classification Audit #382：572件のread-only audit、すべてのstep success。成果物はActions artifactに保存。
 
 ## 作業上の制約
 - mainとPRブランチを混同しない。PRのbase／head／差分／CIを確認する。
