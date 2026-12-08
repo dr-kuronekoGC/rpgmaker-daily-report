@@ -367,6 +367,11 @@ def build_asset_metadata(
         category_for_type = "プラグイン"
     elif detected_category:
         category_for_type = detected_category
+    elif _is_explicit_plugin_category(category):
+        # An ambiguous post in a plugin forum section is not necessarily a
+        # plugin release. Keep the source category on the item, but do not
+        # reuse it as asset-type evidence when intent is still uncertain.
+        category_for_type = "その他"
     else:
         category_for_type = category
 
