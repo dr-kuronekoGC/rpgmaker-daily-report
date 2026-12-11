@@ -1,12 +1,34 @@
-# Classification Policy Analysis (106 reviewed PRE items)
+# Classification Policy Analysis (review corpus; updated 2026-12-07)
+
+## Current ledger snapshot (2026-12-07)
+
+The current PRE ledger contains **572 entries**: 568 resolved and 4 open (PRE-00565, PRE-00568, PRE-00571, and PRE-00572). The previously cited 106 entries were the initial analysis sample, not the current ledger size.
+
+- Human decision values: `not_applicable` 410, `confirmed` 112, `plugin` 23, `exclude` 22, `reviewed` 1, unset 4.
+- Stored detailed-classification status: `needs_review` 563, `reviewed` 4, `confirmed` 5.
+- Stored classification confidence: `unknown` 483, `low` 41, `medium` 29, `high` 19.
+
+These are inventory counts, **not precision/recall measurements**. The decision labels are not equivalent to binary resource labels, and detailed taxonomy confidence is not the same as confidence that a post is worth collecting.
+
+The full-corpus audit checks the PRE-to-Archive join for all 572 IDs and reports any unmatched or duplicate records. However, source evidence is sparse: the matched Archive entries contain a description for 27 items, source tags for 25, and tags for 27; no stored body text is present. Most historical items therefore cannot be re-evaluated with the same evidence that may have been available at collection time. The audit must expose missing evidence rather than treat it as negative evidence.
+
+## Findings from the refreshed full-corpus audit (2026-12-07)
+
+Classification Audit #382 succeeded on 572 entries. All 572 PRE IDs matched Archive entries; one duplicate Archive row for PRE-00526 was flagged without changing the data. Classifier output was resource_candidate 197, not_resource 165, and uncertain 210, with zero execution errors.
+
+The weak reference groups were positive 134, negative 96, and unscored/manual 342. The matrix contained 113 disagreements (66 positive-reference records predicted uncertain; 47 negative-reference records predicted resource_candidate). These are review leads, not proven errors or accuracy metrics.
+
+The audit withholds PRE-00014 because its historical showcase note conflicts with the archived asset-pack description. It also withholds 66 Rpg2S IT last-comment-view URLs and 67 RPG Maker RU user-profile URLs because the stored metadata does not reliably identify the original content post. These audit-only overrides do not rewrite PRE decisions.
+
+Archive descriptions are available for only 27 records, tags for 27, source_tags for 25, and stored body text for none. Missing body text must not be treated as negative evidence. See `docs/classification-benchmark-2026-12-07.md` for the complete matrix and source breakdown.
 
 ## Purpose
 
-Use the 106 human-reviewed PRE entries as a regression corpus to improve classification without turning individual preferences or one-off circumstances into global rules.
+Use the full PRE ledger as a review corpus to improve classification without turning individual preferences or one-off circumstances into global rules. The original 106-item sample remains a historical subset, not the current corpus size.
 
 This document records findings and policy clarifications. It does not itself change runtime classification behavior.
 
-## Current corpus snapshot
+## Initial regression sample (historical)
 
 - Reviewed entries: 106
 - Open entries: 0
@@ -85,7 +107,7 @@ Generic phrases such as `resource pack`, `released`, and `free to use` are not, 
 
 ## Implementation plan
 
-1. Normalize the 106 cases into explicit purpose labels, inclusion decision, evidence availability, and rationale. Do not use the existing `decision` field as the sole target.
+1. Normalize the full reviewed ledger into explicit purpose labels, inclusion decision, evidence availability, and rationale. Do not use the existing `decision` field as the sole target.
 2. Add a deterministic page-purpose classifier using existing title/body/tags/category fields; emit purpose, confidence, evidence, and review status. Initially run in audit/shadow mode only; do not suppress report items automatically.
 3. Add regression tests from the normalized review corpus, especially boundary cases and historical conflicts.
 4. Compare current behavior against the human-reviewed cases. Fix only repeatable, generalizable errors.
@@ -95,7 +117,7 @@ Generic phrases such as `resource pack`, `released`, and `free to use` are not, 
 ## Non-goals
 
 - Do not introduce a paid API or external model dependency by default.
-- Do not retrain a machine-learning model from 105 examples.
+- Do not train a machine-learning model from this weak-reference audit; first establish an independently verified test set.
 - Do not turn individual taste, one-off copyright concerns, or unavailable pages into broad keyword rules.
 - Do not exclude an item solely because it is paid, hosted on a creator's own website, or sold through a third-party store.
 - Do not rewrite the existing detailed asset taxonomy until the purpose-stage audit shows that it is necessary.
@@ -127,3 +149,16 @@ A post may be excluded as a future-only release notice only when the text explic
 Generic development-progress wording is not equivalent to a release announcement. Phrases such as "currently in development", "still in development", "under development", "in development", "開発中", "制作中", "en desarrollo", and "в разработке" do not trigger pending-release exclusion on their own. A current Lite/free version, a reachable paid product listing, or a candidate delivery link that cannot be conclusively checked protects the item from automatic exclusion. An unavailable source body is never evidence that no deliverable exists.
 
 The runtime audit records the pending-release signal and live product-listing signal separately. Storefront recognition is limited to reachable, item-specific paths on known product hosts; a generic storefront homepage is not sufficient. These rules affect only future auto-screen suggestions and do not retroactively change resolved PRE decisions.
+
+## First corpus audit findings (2026-12-05)
+
+A read-only review of the full 572-entry ledger identified several weaknesses in the audit-only review-note normalizer. The normalizer is not the production classifier, but its output is used to organize historical examples; false labels here would contaminate any later benchmark.
+
+- The duplicate pattern matched the generic word `統合`, so PRE-00570's `統合フレームワーク` could be mislabeled as a duplicate. Duplicate detection must rely on explicit duplicate/reminder wording.
+- The preview pattern matched generic `サンプル` and `素材そのものではない`. This could mislabel PRE-00004 (a real tileset collection that includes samples), PRE-00141 (a free music distribution thread with samples), and PRE-00091 (a developer tool that is not an asset but is explicitly in scope).
+- The unavailable pattern matched bare `削除`, including wording such as `記録は削除せず` in PRE-00504. It also conflated inaccessible source text with deleted content.
+- Access restrictions, failed page fetches, and deletion are separate states. A failed fetch or login/member gate is not proof that the content is absent; a separate public source or user confirmation may still establish the post's purpose.
+
+The audit-only normalizer was narrowed accordingly and regression cases were added. Access-restricted or incomplete-fetch examples now remain in manual review; only explicit deletion wording is treated as unavailable. These changes do not alter runtime collection, Slack reporting, PRE decisions, or Archive data.
+
+The full-corpus classifier audit is generated in shadow mode by `tools/audit_review_corpus_classifier.py`. It supplies only source-side fields to the current classifier, deliberately excludes human review notes and decisions from classifier input, and reports disagreements against weak reference groups. Those groups are derived from review notes and are **not a gold-standard test set**. Do not publish precision/recall figures from this audit without a separately verified, representative human-labeled sample.
