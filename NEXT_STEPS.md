@@ -5,7 +5,7 @@
 ## 優先作業
 1. **PRE-00573（RPG Maker Union）**：本文未確認。音楽素材候補だが、公開本文・配布物・利用条件を確認できる範囲で調査する。タイトルだけで素材内容やライセンスを確定しない。
 2. **PRE-00565／00568**：既知のログイン／会員登録制限を維持して保留。公開情報が得られた場合のみ再評価し、制限を回避しない。
-3. **Auto-screen定期実行の確認**：Workflowはactive。設定cronは23:25 JSTだが、12/11 23:25 JST相当のRunが最新履歴で確認できていない。次回Run履歴で再確認する。手動実行はしない。
+3. **定期Actionsの確認**：3つの主要Workflowはactiveで直近Runはsuccess。ただし12/12 11:13 JST時点で、Daily Report 06:15、Notion Sync 10:17、Auto-screen前日23:25の各予定枠に対応するRunが最新履歴に見当たらない。GitHub側の遅延・取りこぼしの可能性があるため、次のRun履歴を監視する。手動実行はしない。
 4. **Notion同期確認**：次回通常Notion PRE Review Sync後、PRE-00571／00572の同期状態を読み取り確認する。手動Syncは行わない。
 5. **次回採番**：`data/review/classification_review.json` の `next_pre_number=574` を正とする。
 
