@@ -1,29 +1,35 @@
 # NEXT_STEPS
 
-最終更新：2026-12-05 JST
+最終更新：2026-12-12 JST
 
-## 次に行うこと
-1. **PR #178は完了。** 2026-12-05にSquash merge済み（merge commit `3c57caed3e5081ec16961d77c70a60153c40dda1`）。merge直前のhead `3100e1445c8166dee87894986433e8b3d230f163` に対するClassification Audit #369／Engine Backfill Audit #67は両方success。
-2. **Hakuen Studioの更新確認は完了。** Plugin Manager Editor 1.2.0、Faces Reaction 2.1.0と互換性注記はいずれも既存製品の更新情報。新規製品ではないためPRE登録しない。Archive indexにはクリエイターページのみあり、個別製品URLは未登録。Source Check署名変化との因果関係は未確定。
-3. **Atelier RGSS / Moghunterは未確認を維持する。** ページ変化の本文・差分が取得できる公開情報を待つ。
-4. **PRE-00565とPRE-00568は保留を維持する。** 00565はログイン必須、00568は会員登録必須で本文未確認。アクセス制限を回避せず、公開根拠が得られる場合のみ再評価する。
-5. **PRE-00570のNotion反映を次回通常同期で確認する。** GitHub台帳・Archive・review_decisionsへの登録は完了。手動Syncは行わない。
-6. **次回の通常scheduled runで障害を観察する。** Sang HendrixのHTTP 429、Oniromancieの単発timeoutが再発するか確認。単発障害だけでコード変更しない。
+## 優先作業
+1. **PRE-00571／00572（Project1）**：公開状態で本文を確認できるか調査する。ログイン壁・本文未取得の場合は未確認のまま保留。
+2. **PRE-00573（RPG Maker Union）**：音楽素材候補。公開本文・配布物・利用条件を確認できる範囲で調査する。タイトルだけで素材の内容やライセンスを確定しない。
+3. **PRE-00565／00568**：既知のログイン／会員登録制限を維持して保留。公開情報が得られた場合のみ再評価し、制限を回避しない。
+4. **Notion同期確認**：次回通常Notion PRE Review Sync後、未反映PREがあれば読み取り確認する。手動Syncは行わない。
+5. **次回採番**：`data/review/classification_review.json` の `next_pre_number=574` を正とする。
+
+## 現在の台帳状態
+- 登録済み573件（resolved 568／open 5）。
+- open：PRE-00565、00568、00571、00572、00573。
+- PRE-00569（Action Combat v2.0.1）とPRE-00570（Advanced Farm System）はユーザー判断で採用済み。
+- PRE-00570は開発中・未リリース。価格・ライセンス等は未確認。
+
+## 直近の運用確認
+- Notion PRE Review Sync #48899011026：success
+- RPG Maker Daily Report #48768213956：success
+- Auto-screen Open Review Items #48734249679：success
+- Open PR #179／#180／#181：Draft / Open、main未マージ。
 
 ## 完了済み・再実施不要
-- PRE-00570：Advanced Farm System (AFS)をMZ用pluginとして採用。開発中・未リリース、無料デモは計画段階、商用化予定。価格・ライセンス等は未確認。PRE-00570としてGitHub台帳・Archive・判定履歴に登録済み。
-- PRE-00569：Sang Hendrix Action Combat v2.0.1をplugin／battleとして登録。価格39.99 USD以上。ライセンス等は未確認。PR #177でSquash merge済み。
-- PRE-00568：会員登録必須というユーザー確認をreview_noteと申し送りに記録。未確認のままopenを維持。
-- Notion PRE Review Sync #228：PRE-00569を作成し「済」に更新したことをログで確認。
-- Daily Report #285：Slack投稿HTTP 200、pending保存成功。
-- PRE-00564／00566／00567：ユーザー判定反映済み。再判定しない。
-- PR #175：管理MD整理・旧版アーカイブ・HANDOFF追加をmerge済み。
-- PR #173／#174：各変更をmerge済み。PR #150／#151は未マージでクローズ済み。
+- PRE-00569／00570のユーザー判定と台帳登録。
+- PRE-00565／00568のアクセス制限を踏まえた保留判断。
+- 直近Workflowの実行結果確認。
 
 ## 作業上の制約
 - mainとPRブランチを混同しない。PRのbase／head／差分／CIを確認する。
-- merge、PR close、ブランチ削除、デプロイ、データ削除・リセット・一括変更は明示許可が必要。
+- merge、PR close、ブランチ削除、デプロイ、PREデータ削除・リセット・一括変更は明示許可が必要。
 - Daily Report／Slack通知／Notion Syncの手動実行は明示許可が必要。定期実行の読み取り確認は可。
 - HTTP 403／429／timeout／本文未取得を「素材なし」「サイト閉鎖」と断定しない。アクセス制限を回避しない。
 - Notionの「済」は確認キューの同期状態であり、採否判断そのものとは区別する。
-- 小さく一件ずつ進め、根拠・未確認事項・結果を分ける。
+- 管理MDは現状に置き換えて簡潔に保ち、完了履歴を追記し続けない。
