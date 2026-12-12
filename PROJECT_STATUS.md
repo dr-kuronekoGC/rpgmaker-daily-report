@@ -27,7 +27,7 @@ RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ
 | RPG Maker Daily Report | #48768213956（12/11 19:55 JST） | success |
 | Auto-screen Open Review Items | #48734249679（12/11 16:11 JST） | success |
 
-Auto-screenは設定上23:25 JSTの定期実行。12/11 23:25 JST相当のRunは今回の最新履歴では確認できていないため、次回履歴で確認する。Workflowがactiveであることと、各回の実行成功は区別する。Notionの個別レコード反映も別途読み取り確認する。
+12/12 11:13 JST時点で、設定上の次回枠に対応するRunが最新履歴に見当たらない：Daily Reportは12/12 06:15 JST、Notion Syncは12/12 10:17 JST、Auto-screenは12/11 23:25 JST。各Workflow自体はactiveで、直近のRunはsuccessだが、予定どおりの頻度で実行されているとは確認できない。GitHubは高負荷時にscheduleを遅延・取りこぼす場合があるため、次のRun履歴を監視する。手動実行は行わない。Notion個別レコードの反映も別途読み取り確認する。
 
 ## Open PR
 | PR | 内容 | 状態 |
