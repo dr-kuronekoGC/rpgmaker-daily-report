@@ -32,7 +32,7 @@ PRE台帳の正本は `data/review/classification_review.json`。
 - Notion PRE Review Sync #48899011026：12/12 08:34 JST、success。
 - RPG Maker Daily Report #48768213956：12/11 19:55 JST、success。
 - Auto-screen Open Review Items #48734249679：12/11 16:11 JST、success。
-- Auto-screenの設定cronは23:25 JST。12/11 23:25 JST相当の実行は最新履歴に見当たらないため、次回Run履歴を確認する。
+- 12/12 11:13 JST時点で、予定枠に対応するRunが最新履歴に見当たらない：Daily Report 12/12 06:15 JST、Notion Sync 12/12 10:17 JST、Auto-screen 12/11 23:25 JST。各Workflowはactiveで直近Runはsuccessだが、定期頻度どおりの実行は未確認。GitHub側のschedule遅延・取りこぼしの可能性もあるため、次のRun履歴を監視する。手動実行はしない。
 - Workflow successはNotion個別レコードの反映やSlack内容の正しさを保証しない。
 
 ## Open PR
@@ -55,4 +55,4 @@ PRE台帳の正本は `data/review/classification_review.json`。
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。Repositoryは `dr-kuronekoGC/rpgmaker-daily-report`。最初に最新main、Actions、Open PR、`data/review/classification_review.json)、管理MDを再確認してください。2026-12-12確認時点のPRE台帳は573件（resolved 570／open 3）、次の採番は574です。openはPRE-00565、00568、00573。00565はログイン制限、00568は会員登録制限で本文未確認、00573は本文未確認。00571はTSR_Mirror中国語翻訳版のプラグイン配布として採用済み（翻訳版の再配布適合性は未確認）。00572は既存NovelGameUIの紹介で解決した質問投稿のためnot_applicable。主要Workflowはactiveですが、Auto-screenの12/11 23:25 JST相当のRunは最新履歴に見当たらないため、次回実行を確認してください。Daily Report #48768213956とNotion Sync #48899011026はsuccess。Open PR #179／#180／#181はDraft / Openで未マージです。merge、手動Workflow、手動Notion Sync、Slack送信、台帳変更などは明示許可なしに行わないでください。
+RPG Maker情報収集BOTプロジェクトの続きをお願いします。Repositoryは `dr-kuronekoGC/rpgmaker-daily-report`。最初に最新main、Actions、Open PR、`data/review/classification_review.json`、管理MDを再確認してください。2026-12-12確認時点のPRE台帳は573件（resolved 570／open 3）、次の採番は574です。openはPRE-00565、00568、00573。00565はログイン制限、00568は会員登録制限で本文未確認、00573は本文未確認。00571はTSR_Mirror中国語翻訳版のプラグイン配布として採用済み（翻訳版の再配布適合性は未確認）。00572は既存NovelGameUIの紹介で解決した質問投稿のためnot_applicable。主要Workflowはactiveですが、Auto-screenの12/11 23:25 JST相当のRunは最新履歴に見当たらないため、次回実行を確認してください。Daily Report #48768213956とNotion Sync #48899011026はsuccess。Open PR #179／#180／#181はDraft / Openで未マージです。merge、手動Workflow、手動Notion Sync、Slack送信、台帳変更などは明示許可なしに行わないでください。
