@@ -6,9 +6,9 @@
 RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ通知するBOT。PRE確認台帳の正本はGitHub、Notionは確認状況の同期・閲覧用。採用・公開判断は自動化しない。
 
 ## 現在の状態
-- **main確認時点**：2026-12-12。基準コミット `29d94511606919ad0429107e5f8f8628b8c4a98b`（今回の文書修正ブランチ作成元）。
+- **main確認時点**：2026-12-13。基準コミット `561634b118371357d4cf1a52a9c76993824af0be`（今回の判定反映ブランチ作成元）。
 - **PRE正本**：`data/review/classification_review.json`
-- **登録済み**：573件（resolved 568件／open 5件）。
+- **登録済み**：573件（resolved 571件／open 2件）。
 - **次のPRE番号**：**574**（次回採番対象）。
 - **open PRE**：
   - **00565** Project1「MZ脚本调用大全（MV可用）」：ログイン制限で本文未確認。保留。
@@ -34,8 +34,10 @@ RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ
 | #179 | レビュー済みPREコーパス監査 | Draft / Open |
 | #180 | Project1本文抽出改善 | Draft / Open |
 | #181 | フォーラムカテゴリと素材種別の分離 | Draft / Open |
+| #183 | 旧管理文書更新（mainより遅れあり） | Draft / Open・未マージ |
+| #184 | PRE-00573判定・台帳・管理文書更新 | Draft / Open・今回作成 |
 
-いずれもmainへ未マージ。PRブランチの変更をmainの現状として扱わない。
+いずれもmainへ未マージ。#183はmainより4コミット遅れており、今回の更新は最新mainから作成した#184に集約。PRブランチの変更をmainの現状として扱わない。
 
 ## 重要な参照先
 - `data/review/classification_review.json`：PRE番号・open/resolved状態の正本
