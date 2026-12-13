@@ -18,7 +18,7 @@
 - Notion PRE Review Sync #48899011026：success
 - RPG Maker Daily Report #48768213956：success
 - Auto-screen Open Review Items #48734249679：success
-- Open PR #179／#180／#181／#183：Draft / Open、main未マージ。
+- Open PR #179／#180／#181／#183／#184：Draft / Open、main未マージ。#183は古いbaseのため、今回のPRE-00573更新は#184で管理。
 
 ## 完了済み・再実施不要
 - PRE-00569／00570のユーザー判定と台帳登録。
