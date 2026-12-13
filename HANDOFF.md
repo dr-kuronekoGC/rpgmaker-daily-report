@@ -6,7 +6,7 @@
 - Repository：`dr-kuronekoGC/rpgmaker-daily-report`
 - 正本ブランチ：`main`
 - 今回の判定反映ブランチ：`review/resolve-pre-00573-20261213`
-- main確認時点の基準SHA：`29d94511606919ad0429107e5f8f8628b8c4a98b`
+- main確認時点の基準SHA：`561634b118371357d4cf1a52a9c76993824af0be`
 
 ## 現在地
 PRE台帳の正本は `data/review/classification_review.json`。
@@ -27,7 +27,7 @@ PRE台帳の正本は `data/review/classification_review.json`。
 - Notion PRE Review Sync #48899011026：success
 - RPG Maker Daily Report #48768213956：success
 - Auto-screen Open Review Items #48734249679：success
-- Open PR：#179、#180、#181（すべてDraft / Open、main未マージ）
+- Open PR：#179、#180、#181、#183、#184（すべてDraft / Open、main未マージ）。#183はmainより4コミット遅れ、今回の更新は最新main基準の#184で管理。
 
 Workflowのsuccessだけで、各PREのNotion反映や本文確認完了を推定しない。
 
@@ -46,4 +46,4 @@ Workflowのsuccessだけで、各PREのNotion反映や本文確認完了を推�
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。Repositoryは `dr-kuronekoGC/rpgmaker-daily-report`。最初に最新main、Actions、Open PR、`data/review/classification_review.json`、管理MDを再確認してください。2026-12-13確認時点のPRE台帳は573件（resolved 571／open 2）、次の採番は574です。openはPRE-00565、00568のみ。00565はログイン制限、00568は会員登録制限で本文未確認。00569と00570は採用済み、00571はプラグイン採用、00572と00573は対象外で確認済み。Notion Sync #48899011026、Daily Report #48768213956、Auto-screen #48734249679はsuccessですが、PRE-00573のNotion確認状態は「済」に更新済み。Open PR #179／#180／#181はDraft / Openで未マージです。merge、手動Workflow、手動Notion Sync、Slack送信、台帳変更などは明示許可なしに行わないでください。
+RPG Maker情報収集BOTプロジェクトの続きをお願いします。Repositoryは `dr-kuronekoGC/rpgmaker-daily-report`。最初に最新main、Actions、Open PR、`data/review/classification_review.json`、管理MDを再確認してください。2026-12-13確認時点のPRE台帳は573件（resolved 571／open 2）、次の採番は574です。openはPRE-00565、00568のみ。00565はログイン制限、00568は会員登録制限で本文未確認。00569と00570は採用済み、00571はプラグイン採用、00572と00573は対象外で確認済み。Notion Sync #48899011026、Daily Report #48768213956、Auto-screen #48734249679はsuccessですが、PRE-00573のNotion確認状態は「済」に更新済み。Open PR #179／#180／#181／#183／#184はDraft / Openで未マージです。#183は古いbaseのため、PRE-00573の更新は#184を参照してください。merge、手動Workflow、手動Notion Sync、Slack送信、台帳変更などは明示許可なしに行わないでください。
