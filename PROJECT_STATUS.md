@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-最終更新：2026-12-12 JST
+最終更新：2026-12-13 JST
 
 ## プロジェクト概要
 RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ通知するBOT。PRE確認台帳の正本はGitHub、Notionは確認状況の同期・閲覧用。採用・公開判断は自動化しない。
@@ -13,11 +13,11 @@ RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ
 - **open PRE**：
   - **00565** Project1「MZ脚本调用大全（MV可用）」：ログイン制限で本文未確認。保留。
   - **00568** RPG Maker Union「[Спрайты] Динь-Динь [MV/MZ]」：会員登録制限で本文未確認。保留。
-  - **00571** Project1「镜子插件TSR_Mirror汉化 New」：本文未確認。
-  - **00572** Project1「新人帖 有无对话中存档的MZ插件？ New」：本文未確認。
-  - **00573** RPG Maker Union「CC4 музыка из интернета」：本文未確認。音楽素材候補。
 - **PRE-00569**：Sang Hendrix「RPG Maker Action Combat」Version 2.0.1更新。ユーザー判断でplugin／battleとして採用済み。
 - **PRE-00570**：Advanced Farm System (AFS)。ユーザー判断でMZ用pluginとして採用済み。開発中・未リリース。価格・ライセンス等は未確認。
+- **PRE-00571**：TSR_Mirror中国語翻訳版をプラグイン素材として採用済み。
+- **PRE-00572**：会話中セーブ機能の質問投稿であり、新規素材ではないため対象外。
+- **PRE-00573**：他のユーザーが作成した音楽の紹介であり、投稿自体は素材配布ではないため対象外。
 
 ## 直近のActions（main）
 | Workflow | Run | 結果 |
@@ -26,7 +26,7 @@ RPG Maker関連のプラグイン・素材・開発情報を収集し、Slackへ
 | RPG Maker Daily Report | #48768213956 | success |
 | Auto-screen Open Review Items | #48734249679 | success |
 
-上記はWorkflow実行結果。Notion上でPRE-00571～00573まで個別に反映されたかは、この一覧だけでは断定しない。
+上記はWorkflow実行結果。PRE-00573はNotion上で「済」に更新済み。
 
 ## Open PR
 | PR | 内容 | 状態 |
