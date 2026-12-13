@@ -1,29 +1,29 @@
 # NEXT_STEPS
 
-最終更新：2026-12-12 JST
+最終更新：2026-12-13 JST
 
 ## 優先作業
-1. **PRE-00571／00572（Project1）**：公開状態で本文を確認できるか調査する。ログイン壁・本文未取得の場合は未確認のまま保留。
-2. **PRE-00573（RPG Maker Union）**：音楽素材候補。公開本文・配布物・利用条件を確認できる範囲で調査する。タイトルだけで素材の内容やライセンスを確定しない。
-3. **PRE-00565／00568**：既知のログイン／会員登録制限を維持して保留。公開情報が得られた場合のみ再評価し、制限を回避しない。
-4. **Notion同期確認**：次回通常Notion PRE Review Sync後、未反映PREがあれば読み取り確認する。手動Syncは行わない。
-5. **次回採番**：`data/review/classification_review.json` の `next_pre_number=574` を正とする。
+1. **PRE-00565／00568**：既知のログイン／会員登録制限を維持して保留。公開情報が得られた場合のみ再評価し、制限を回避しない。
+2. **Notion同期確認**：次回通常Notion PRE Review Sync後、未反映PREがあれば読み取り確認する。手動Syncは行わない。
+3. **次回採番**：`data/review/classification_review.json` の `next_pre_number=574` を正とする。
 
 ## 現在の台帳状態
-- 登録済み573件（resolved 568／open 5）。
-- open：PRE-00565、00568、00571、00572、00573。
+- 登録済み573件（resolved 571／open 2）。
+- open：PRE-00565、00568。
 - PRE-00569（Action Combat v2.0.1）とPRE-00570（Advanced Farm System）はユーザー判断で採用済み。
+- PRE-00571はプラグインとして採用、PRE-00572とPRE-00573は素材対象外として確認済み。
 - PRE-00570は開発中・未リリース。価格・ライセンス等は未確認。
 
 ## 直近の運用確認
 - Notion PRE Review Sync #48899011026：success
 - RPG Maker Daily Report #48768213956：success
 - Auto-screen Open Review Items #48734249679：success
-- Open PR #179／#180／#181：Draft / Open、main未マージ。
+- Open PR #179／#180／#181／#183／#184：Draft / Open、main未マージ。#183は古いbaseのため、今回のPRE-00573更新は#184で管理。
 
 ## 完了済み・再実施不要
 - PRE-00569／00570のユーザー判定と台帳登録。
 - PRE-00565／00568のアクセス制限を踏まえた保留判断。
+- PRE-00571～00573のユーザー判定とNotion「済」反映。
 - 直近Workflowの実行結果確認。
 
 ## 作業上の制約
