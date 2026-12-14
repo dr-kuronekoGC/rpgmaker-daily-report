@@ -5216,5 +5216,122 @@
     "large_pack": false,
     "copyright_confidence": "unknown",
     "metadata_confidence": "unknown"
+  },
+  {
+    "title": "Patch to YEP_X_VisualHpGauge plugin for MV",
+    "url": "https://guild.rpgmakerofficial.com/t/topic/3960",
+    "category": "プラグイン",
+    "source": "RPG Maker Guild",
+    "description": "Yanfly製のこの有料のRPG Maker MVプラグイン（敵の近くに表示されるHPバー）には、v1.05（廃止済み）とv1.07（2017年以降の現行版）に、軽微なグラフィック上の問題があります。いくつかの奇妙な設計判断やバグが原因で、「Thick Gauges」パラメータをONにすると、敵はまだHPが残っているのに、HPバーが空に見えることがあります。この誤差は、敵の最大HPに対するバーの幅の割合に関係なく、最大4ピクセルまで生じることがあります。このパッチを自分で適用する場合、残HPが1以上ある敵に対して、表示されるHPバーに少なくとも1ピクセル分のスリットが表示されるように保証されます。 これは有料プラグインであるため、エラーが1つの小さな関数に限定されており、変更点も比較的小さいとはいえ、関数全体のコードをここに投稿することは推奨できません（他のトピックを参照）。代わりに、修正箇所とその両側に1行ずつ変更していない行を含むコードスニペットを提供します。これにより、プラグインのコードを再配布するのではなく、最小限の説明で自分で場所を見つけ修正するための指針を示すという、利用規約を満たすことができるはずです。 ファイル YEP_X_VisualHPGauge.js を開き、関数 \"Window_VisualHPGauge.prototype.drawGauge\" を見つけてください。未修正のv1.07ファイルでは、699行目にこの関数が始まります。v1.05でも同じ関数で完全に同じコードを使用していますが、古いバージョンのMVを使用していない限り、念のため新しいバージョンへの更新が推奨されます。 まず、中央の行で Math.floor を Math.ceil に変更してください。これにより、1ピクセル未満の値が0に切り捨てられなくなります。 var color3 = this.gaugeBackColor(); var fillW = Math.floor(dw * rate).clamp(0, dw); var gaugeH = this.gaugeHeight(); 次に、4ピクセルを切り捨てるこの行を、 gaugeY += 2; fillW = Math.max(0, fillW - 4); gaugeH -= 4; 幅を4ピクセル狭いボックスに合わせて再スケーリングする次の2行に置き換えてください。 \"var\" 以外は、最初の変更後の結果と同じものになります。 gaugeY += 2; dw -= 4; fillW = Math.ceil(dw * rate).clamp(0, dw); gaugeH -= 4; 3番目に、先ほど行った切り捨て処理をクランプなしで繰り返しており、JavaScript警察を怒らせるような重複した \"var\" があるこの部分を見つけてください。 } else { var fillW = Math.floor(dw * rate); var gaugeY = dy + this.lineHeight() - gaugeH - 2; this.contents.fillRect(dx, gaugeY, dw, gaugeH, color3); これを、行をコメントアウトし、 \"var\" を削除して次のように変更してください。 } else { //var fillW = Math.floor(dw * rate); gaugeY = dy + this.lineHeight() - gaugeH - 2; this.contents.fillRect(dx, gaugeY, dw, gaugeH, color3); 個人的には、関数全体をコピーし、変更を加え、関数が呼び出されるVarious conditionsをチェックする複数のネストされたifブロックでラップし、親プラグインがインストールされていない場合はconsole.logメッセージで文句を言うパッチプラグインとして作成しました。プラグインマネージャーのリストで親プラグインの下に配置しました。そして、JSHintにかけて確実性を保証しました。その後、問題が発生していたゲームプロジェクトで、最大HPが1から数百までのボス戦と通常敵戦の複数回にわたり、残HPが確実に1以上になるスキルを使用してテストしました。しかし、Yanflyがこれを有料プラグインにしており、彼らのWikiにはMVプラグインのバグを報告する手段が事実上ないため、こうならざるを得なかったのです。 Yanflyが間違いを犯したと言ったことで、非難の嵐が起きることは驚きません。しかし、このグラフィック上の問題（「ねえ、あの敵はHPバーが見えないのに戦ってるよ！」）がこれらの変更によって解決されることは確信しています。",
+    "source_tags": [
+      "{'id': 14, 'name': 'mv', 'slug': '14-tag'}",
+      "{'id': 8, 'name': 'プラグイン', 'slug': 'plugin'}"
+    ],
+    "tags": [
+      "{'id': 14, 'name': 'mv', 'slug': '14-tag'}",
+      "{'id': 8, 'name': 'プラグイン', 'slug': 'plugin'}"
+    ],
+    "internal_id": "ITEM-7a9a9412e00cae11",
+    "pre_id": null,
+    "public_id": null,
+    "content_type": "plugin",
+    "development_info_type": null,
+    "source_site_id": "SITE-00009",
+    "source_site_name": "RPG Maker Guild",
+    "source_site_type": "community",
+    "source_site_language": [
+      "英語",
+      "日本語"
+    ],
+    "source_site_status": "active",
+    "collector": "community_guild",
+    "source_item_id": "https://guild.rpgmakerofficial.com/t/topic/3960",
+    "subcategory": [
+      "skills_states"
+    ],
+    "languages": [
+      "日本語"
+    ],
+    "sound_type": null,
+    "file_formats": [],
+    "graphic_style": [],
+    "graphic_theme": [],
+    "engine_relevant": true,
+    "plugin_category": [
+      "skills_states"
+    ],
+    "supported_platforms": [],
+    "links": [],
+    "commercial_use": null,
+    "credit_required": null,
+    "redistribution_allowed": null,
+    "source_updated_at": null,
+    "first_seen_at": "2026-12-14T18:33:24.372968+00:00",
+    "collected_at": "2026-12-14T18:33:24.372968+00:00",
+    "registered_at": null,
+    "thumbnail_url": null,
+    "editorial_status": "new",
+    "excluded_reason": null,
+    "review_note": null,
+    "reviewed_at": null,
+    "featured": false,
+    "language": "日本語",
+    "resource_intent": "resource_candidate",
+    "resource_intent_confidence": "medium",
+    "resource_intent_evidence": [
+      {
+        "field": "title_url_or_tags",
+        "signal": "asset_classifier_match",
+        "category": "プラグイン"
+      }
+    ],
+    "engine": [
+      "MV"
+    ],
+    "asset_type": "plugin",
+    "asset_tags": [
+      "rpgmaker"
+    ],
+    "classification_confidence": "low",
+    "classification_status": "needs_review",
+    "classification_margin": 0,
+    "classification_scores": {
+      "system_core": 0,
+      "battle": 0,
+      "skills_states": 5,
+      "menu_ui": 4,
+      "items_equipment": 0,
+      "shop": 0,
+      "character_party": 0,
+      "quest": 0,
+      "map_events": 0,
+      "save_load": 0,
+      "messages_dialogue": 5,
+      "audio": 0,
+      "graphics": 0,
+      "database": 0,
+      "development_debug": 5,
+      "network_external": 0
+    },
+    "classification_evidence": [
+      {
+        "field": "description",
+        "keyword": "スキル",
+        "points": 5
+      }
+    ],
+    "classification_note": null,
+    "classification_reviewed_at": null,
+    "price_status": "unknown",
+    "is_free": null,
+    "is_paid": null,
+    "license_status": "unknown",
+    "copyright_status": "unknown",
+    "is_fanwork": false,
+    "is_official_edit": false,
+    "is_official": null,
+    "large_pack": false,
+    "copyright_confidence": "unknown",
+    "metadata_confidence": "unknown"
   }
 ]
