@@ -284,5 +284,28 @@ class ResourceIntentTests(unittest.TestCase):
         self.assertIn("2000", engines)
 
 
+    def test_forum_plugin_section_alone_does_not_assign_plugin_asset_type(self):
+        item = build_asset_metadata({
+            "title": "An update from the author",
+            "category": "plugin",
+            "url": "https://example.com/forum/topic",
+            "body_text": "The author posted a short announcement.",
+        })
+        self.assertEqual(item["resource_intent"], "uncertain")
+        self.assertEqual(item["asset_type"], ASSET_TYPE_OTHER)
+        # Keep the source forum section as provenance, separate from asset type.
+        self.assertEqual(item["category"], "plugin")
+
+    def test_plugin_release_evidence_in_plugin_section_keeps_plugin_type(self):
+        item = build_asset_metadata({
+            "title": "Plugin release: Battle Extension",
+            "category": "plugin",
+            "url": "https://example.com/forum/plugin-release",
+            "body_text": "The plugin is released; download here.",
+        })
+        self.assertEqual(item["resource_intent"], "resource_candidate")
+        self.assertEqual(item["asset_type"], ASSET_TYPE_PLUGIN)
+
+
 if __name__ == "__main__":
     unittest.main()
