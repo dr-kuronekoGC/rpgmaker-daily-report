@@ -5,7 +5,6 @@ The individual source modules keep their site-specific parsing rules.
 """
 
 from . import (
-    community_forum,
     community_tsukumate,
     community_tkool_forum,
     community_save_point,
@@ -40,7 +39,6 @@ from . import (
 
 
 SOURCES = [
-    community_forum,
     community_tsukumate,
     community_tkool_forum,
     community_save_point,
