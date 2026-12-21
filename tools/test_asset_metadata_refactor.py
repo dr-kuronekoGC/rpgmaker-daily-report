@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 import asset_metadata
+from classification_scoring import classify_taxonomy_with_evidence
 
 
 class AssetMetadataClassificationReuseTests(unittest.TestCase):
@@ -32,6 +33,40 @@ class AssetMetadataClassificationReuseTests(unittest.TestCase):
         self.assertEqual(result["subcategory"], ["battle"])
         self.assertEqual(result["plugin_category"], ["battle"])
         self.assertIsNot(result["subcategory"], result["plugin_category"])
+
+
+class RussianPluginTaxonomyTests(unittest.TestCase):
+    def test_russian_options_plugin_is_classified_as_menu_ui(self):
+        result = classify_taxonomy_with_evidence(
+            {
+                "title": "Phileas' Options Manager",
+                "body_text": (
+                    "Плагин добавляет новые опции в меню настроек. "
+                    "Можно изменить полноэкранный режим, громкость и скорость сообщений."
+                ),
+            },
+            "plugin",
+        )
+
+        self.assertIn("menu_ui", result["categories"])
+        self.assertGreaterEqual(result["classification_scores"]["menu_ui"], 10)
+        self.assertTrue(
+            any(
+                evidence.get("keyword") in {"меню", "опции", "настройки"}
+                for evidence in result["classification_evidence"]
+            )
+        )
+
+    def test_unrelated_russian_description_does_not_force_menu_ui(self):
+        result = classify_taxonomy_with_evidence(
+            {
+                "title": "Небольшое описание игры",
+                "body_text": "Это история о путешествии героя через древний лес.",
+            },
+            "plugin",
+        )
+
+        self.assertNotIn("menu_ui", result["categories"])
 
 
 if __name__ == "__main__":
