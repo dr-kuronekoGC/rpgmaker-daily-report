@@ -1,53 +1,57 @@
 # HANDOFF
 
-更新：2026-12-12 JST
+更新：2026-12-21 JST
 
 ## 対象
 - Repository：`dr-kuronekoGC/rpgmaker-daily-report`
 - 正本ブランチ：`main`
-- 今回の管理文書修正ブランチ：`docs/reconcile-pre-ledger-20261212`
-- main確認時点の基準SHA：`29d94511606919ad0429107e5f8f8628b8c4a98b`
+- 確認時点のmain SHA：`790fb3f1bcd7db18ebfb321f1483abe1e71c1eea`
+- PR #185：RPG Maker Web Forum閉鎖に伴うGuild移行。マージ済み。
 
-## 現在地
-PRE台帳の正本は `data/review/classification_review.json`。
-- 登録済み：573件
-- resolved：568件
-- open：5件
-- `next_pre_number`：574
+## 現在の台帳
+正本：`data/review/classification_review.json`
+- 登録済み：593件
+- resolved：571件
+- open：22件
+- `next_pre_number`：594
+- open：PRE-00565、00568、00574～00593
+- PRE-00571～00573はresolved。次回も台帳を再取得し、件数・状態を確認する。
 
-### open PRE
-| PRE | 概要 | 現在の扱い |
-|---|---|---|
-| 00565 | Project1「MZ脚本调用大全（MV可用）」 | ログイン制限で本文未確認。保留 |
-| 00568 | RPG Maker Union「[Спрайты] Динь-Динь [MV/MZ]」 | 会員登録制限で本文未確認。保留 |
-| 00571 | Project1「镜子插件TSR_Mirror汉化 New」 | 本文未確認 |
-| 00572 | Project1「新人帖 有无对话中存档的MZ插件？ New」 | 本文未確認 |
-| 00573 | RPG Maker Union「CC4 музыка из интернета」 | 本文未確認。音楽素材候補 |
-
-00569（Sang Hendrix Action Combat v2.0.1）と00570（Advanced Farm System）はユーザー判断でpluginとして採用済み。00570は開発中・未リリース。未確認の価格・ライセンス条件等は確定扱いしない。
-
-## 直近の運用状態
-- Notion PRE Review Sync #48899011026：success
-- RPG Maker Daily Report #48768213956：success
-- Auto-screen Open Review Items #48734249679：success
-- Open PR：#179、#180、#181（すべてDraft / Open、main未マージ）
-
-Workflowのsuccessだけで、各PREのNotion反映や本文確認完了を推定しない。
+## 直近の実行確認
+- RPG Maker Daily Report Run #318：success
+  - [Run #50745487863](https://github.com/dr-kuronekoGC/rpgmaker-daily-report/actions/runs/50745487863)
+  - RPG MAKER GUILD：OK、新着0、seen 413件維持。接続・カテゴリ取得は正常。
+  - `community_tkool_forum`：ERROR。forum.tkool.jp接続タイムアウト。
+  - `official_source_check`：PARTIAL。6件中1件失敗。失敗先は未特定。
+  - Slack通知：HTTP 200。
+- Notion PRE Review Sync #50737437014：success。個別PREの反映状況は別途確認が必要。
 
 ## 次に行うこと
-1. PRE-00571～00573の公開本文を確認できる範囲で調査し、確認できない場合は未確認のまま保留する。
-2. PRE-00565／00568もアクセス制限を回避せず、公開情報が得られた場合のみ再評価する。
-3. 次回通常Notion同期で未反映PREの同期状況を読み取り確認する。手動Syncは行わない。
-4. 次の採番は台帳の `next_pre_number=574` に従う。
+1. **ツクールフォーラム（forum.tkool.jp）の停止対応を検討。**
+   - 旧RPG Maker Web Forum（SITE-00006）とは別サイト。
+   - コミュニティアーカイブではforum.tkool.jpの閉鎖が記録され、Run #318でも接続timeout。
+   - 現在のmainではSITE-00004がactive、collection/source_check/discovery=trueで、`community_tkool_forum`も`sources/registry.py`に登録されたまま。
+   - SITE-00004をclosed、3フラグをfalseにし、registryから除外する案が妥当。ただし**ユーザー承認待ち。未変更・未PR**。
+   - collectorコード、seenデータ、過去データは削除しない。
+2. `official_source_check` の失敗1件を、次回ログでサイト名まで特定する。
+3. PRE-00565／00568の本文確認はアクセス制限を回避せず、公開情報が得られた場合のみ再評価。
+4. PRE-00574～00593を順に確認。採否・分類はユーザー判断を優先する。
+5. 次回Notion同期後、必要な場合のみ個別PREの同期状態を読み取り確認する。手動Syncはしない。
+
+## サイト移行の区別
+- SITE-00006「RPG Maker Web Forum」：閉鎖済み。PR #185でGuildへ移行済み。
+- SITE-00009「RPG Maker Guild」：active、収集対象。Run #318で正常。
+- SITE-00004「ツクールフォーラム」（forum.tkool.jp）：別サイト。閉鎖記録とtimeoutを確認。停止設定は未実施・承認待ち。
+
+## Open PR
+確認時点で#179～#184はDraft / Open。内容の重複・古さを確認してから扱う。特に#183／#184は管理文書やPRE状態に関係するため、mainと差分を照合し、現状と混同しない。#185はマージ済み。
 
 ## 最重要ルール
-- mainとPRブランチを混同しない。PRのbase／head／差分／CIを確認する。
-- merge、close、ブランチ削除、手動Workflow／Notion Sync、Slack送信、PREデータ変更・削除・リセットは明示許可が必要。
-- HTTP 403／429／timeout／本文未取得を不存在と断定しない。アクセス制限を回避しない。
-- Notionの「済」は同期状態であり、採否判断とは別。
-- 小さく一件ずつ進め、確認済み／未確認／推測を分ける。
-- 管理MDは現状を置き換えて簡潔に保ち、古い履歴や重複した申し送りを積み上げない。
+- mainとPRブランチを混同しない。作業前にmain SHA、PR差分、Actionsを確認する。
+- merge、PR close、ブランチ削除、デプロイ、手動Workflow／Notion Sync、Slack送信、PREデータ変更は明示許可が必要。
+- timeout／403／429／本文未取得を、根拠なく閉鎖・不存在と断定しない。アクセス制限を回避しない。
+- 確認済み／未確認／推測を分ける。履歴を追記し続けず、管理MDは現状に置き換えて簡潔に保つ。
 
 ## 次チャット用コピー
 
-RPG Maker情報収集BOTプロジェクトの続きをお願いします。Repositoryは `dr-kuronekoGC/rpgmaker-daily-report`。最初に最新main、Actions、Open PR、`data/review/classification_review.json`、管理MDを再確認してください。2026-12-12確認時点のPRE台帳は573件（resolved 568／open 5）、次の採番は574です。openはPRE-00565、00568、00571、00572、00573。00565はログイン制限、00568は会員登録制限で本文未確認。00571～00573も本文未確認のため、公開情報で確認できる範囲だけ調べ、アクセス制限を回避しないでください。00569と00570はユーザー判断で採用済み。Notion Sync #48899011026、Daily Report #48768213956、Auto-screen #48734249679はsuccessですが、PREごとのNotion反映は別途読み取り確認してください。Open PR #179／#180／#181はDraft / Openで未マージです。merge、手動Workflow、手動Notion Sync、Slack送信、台帳変更などは明示許可なしに行わないでください。
+RPG Maker情報収集BOTの続きをお願いします。Repoは`dr-kuronekoGC/rpgmaker-daily-report`。最初に最新main、Actions、Open PR、`data/review/classification_review.json`、HANDOFF.mdを読み直してください。2026-12-21確認時点のPRE台帳は593件（resolved 571／open 22）、次番号594。openは00565、00568、00574～00593です。PR #185で旧RPG Maker Web Forum（SITE-00006）からRPG MAKER GUILD（SITE-00009）への移行はマージ済み。Run #318（#50745487863）はsuccess、GuildはOK（新着0／seen 413）、一方で別サイトのツクールフォーラム（forum.tkool.jp／SITE-00004）はtimeout、official_source_checkは6件中1件失敗（サイト未特定）。forum.tkool.jpは旧RPG Maker Web Forumとは別サイトで、アーカイブに閉鎖記録があります。SITE-00004の停止（closed化、収集・監視・発見フラグfalse、registry除外）は提案段階で、ユーザー承認待ち。まだ変更しないでください。collector／seen／過去データは保持。次はSITE-00004停止案の承認確認と、official_source_checkの失敗先特定を優先。PRE確認も継続してください。merge、手動Workflow／Notion Sync、Slack送信、データ変更等は明示許可なしに実行しないでください。
