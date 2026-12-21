@@ -26,6 +26,16 @@ class SourceRegistryConsistencyTests(unittest.TestCase):
         self.assertFalse(rmrk["collection"])
         self.assertNotIn(rmrk["collector"], registered)
 
+    def test_closed_tkool_forum_is_not_scheduled_for_new_collection(self):
+        sites = json.loads((ROOT / "data" / "sites" / "sites.json").read_text(encoding="utf-8"))
+        forum = next(site for site in sites if site.get("source_site_id") == "SITE-00004")
+        registered = {source.__name__.split(".")[-1] for source in SOURCES}
+        self.assertEqual(forum["source_site_status"], "closed")
+        self.assertFalse(forum["collection"])
+        self.assertFalse(forum["source_check"])
+        self.assertFalse(forum["discovery"])
+        self.assertNotIn(forum["collector"], registered)
+
     def test_reddit_rss_retirement_disables_automated_collection(self):
         sites = json.loads((ROOT / "data" / "sites" / "sites.json").read_text(encoding="utf-8"))
         reddit = next(site for site in sites if site.get("source_site_id") == "SITE-00008")
