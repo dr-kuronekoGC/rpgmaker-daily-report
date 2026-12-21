@@ -333,6 +333,71 @@ class HistoricalBodyAuditTests(unittest.TestCase):
                 for link in result["outbound_links"])
         )
 
+    def test_discuz_project1_extracts_first_post_body_and_post_attachments(self):
+        html = """
+        <html><head>
+          <title>Project1 resource topic</title>
+          <meta name="description" content="Short forum-wide metadata only.">
+        </head><body>
+          <div id="postlist">
+            <div id="post_3012640">
+              <div class="pcb">
+                <div class="t_fsz"><table><tr><td class="t_f">
+                  This is the original Project1 post describing the TSR Mirror
+                  plugin translation, its supported RPG Maker version, and the
+                  attached distribution archive for users to download.
+                </td></tr></table></div>
+                <div class="patt">
+                  <a href="/data/attachment/forum/202612/07/TSR_Mirror.rar">
+                    TSR_Mirror.rar
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div id="post_3012647">
+              <div class="pcb">
+                <div class="t_f">A later reply asks where to find a different
+                  plugin and must not be mixed into the original post body.</div>
+                <a href="https://files.example.test/reply-plugin.zip">Reply file</a>
+              </div>
+            </div>
+          </div>
+        </body></html>
+        """
+
+        class FakeResponse:
+            text = html
+            status_code = 200
+            url = "https://rpg.blue/thread-499490-1-1.html"
+
+            def raise_for_status(self):
+                return None
+
+        class FakeSession:
+            def get(self, *args, **kwargs):
+                return FakeResponse()
+
+        result = MODULE.parse_html(
+            FakeSession(),
+            "https://rpg.blue/thread-499490-1-1.html",
+        )
+
+        self.assertIn("TSR Mirror", result["body_text"])
+        self.assertNotIn("later reply", result["body_text"])
+        self.assertNotEqual(result["body_text"], "Short forum-wide metadata only.")
+        self.assertTrue(result["html_diagnostics"]["body_node_found"])
+        self.assertEqual(
+            result["html_diagnostics"]["body_source"],
+            "#postlist .pcb .t_f",
+        )
+        self.assertTrue(result["html_diagnostics"]["raw_has_discuz_post_markers"])
+        links = {link["url"] for link in result["outbound_links"]}
+        self.assertIn(
+            "https://rpg.blue/data/attachment/forum/202612/07/TSR_Mirror.rar",
+            links,
+        )
+        self.assertIn("https://files.example.test/reply-plugin.zip", links)
+
     def test_extract_links_includes_embedded_audio_sources(self):
         node = MODULE.BeautifulSoup(
             '<div><audio controls><source src="/media/music/forest.ogg" '

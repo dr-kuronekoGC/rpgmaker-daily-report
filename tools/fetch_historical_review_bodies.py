@@ -270,6 +270,11 @@ def parse_html(
     # incorrectly override an original resource post. Select the first plausible
     # post body for classification, but collect links from the wider thread.
     primary_body_selectors = (
+        # Discuz / Crossday Discuz: the first post body is commonly rendered
+        # as td.t_f inside #postlist .pcb. Prefer it to generic containers so
+        # forum chrome and later replies cannot become the topic body.
+        "#postlist .pcb .t_f",
+        "#postlist .t_f",
         '[itemprop="articleBody"]',
         # Invision pages can contain recommended-post snippets before the real
         # topic. Prefer the actual comment container over generic rich-text
@@ -329,6 +334,10 @@ def parse_html(
     # bodies first, then broader containers; deduplicate by URL. Classification
     # still uses only the first post body above.
     link_selectors = (
+        # Discuz stores attachments in .pcb, sometimes outside the .t_f text
+        # cell; inspect each post container for links as well as the body.
+        "#postlist .pcb",
+        "#postlist .t_f",
         ".ipsType_richText",
         ".cPost_contentWrap",
         ".ipsComment_content",
@@ -422,6 +431,9 @@ def parse_html(
         "raw_script_tag_count": lower_html.count("<script"),
         "script_sources": script_sources,
         "raw_has_article_body_key": "articlebody" in lower_html,
+        "raw_has_discuz_post_markers": "postlist" in lower_html and (
+            'class="t_f' in lower_html or "class='t_f" in lower_html
+        ),
         "raw_has_invision_post_classes": any(
             marker in lower_html
             for marker in (
