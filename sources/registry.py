@@ -6,7 +6,6 @@ The individual source modules keep their site-specific parsing rules.
 
 from . import (
     community_tsukumate,
-    community_tkool_forum,
     community_save_point,
     community_rpgmakerforum_de,
     community_chaos_project,
@@ -40,7 +39,6 @@ from . import (
 
 SOURCES = [
     community_tsukumate,
-    community_tkool_forum,
     community_save_point,
     community_rpgmakerforum_de,
     community_chaos_project,
