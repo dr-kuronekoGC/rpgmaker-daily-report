@@ -395,5 +395,84 @@ class HistoricalBodyAuditTests(unittest.TestCase):
         )
         self.assertEqual(result["html_diagnostics"]["body_source"], "empty")
 
+    def test_rpgmaker_union_spa_extracts_original_post_and_bbcode_links(self):
+        from unittest.mock import Mock
+
+        payload = {
+            "_title": "[MZ] Example Options Plugin",
+            "messages": [
+                {
+                    "id": 101,
+                    "userId": 7,
+                    "content": (
+                        "[B]Plugin name:[/B] Example Options Manager\\n"
+                        "This plugin adds configurable options to the MZ options menu, "
+                        "including custom switches, variables, fullscreen and message speed. "
+                        "The original post describes the actual plugin and its settings.\\n"
+                        '[url="https://github.com/example/options.js"]Code[/url]'
+                    ),
+                },
+                {
+                    "id": 102,
+                    "userId": 8,
+                    "content": (
+                        "I have a separate question about another menu plugin. "
+                        '[url="https://example.com/reply-download.zip"]Download[/url]'
+                    ),
+                },
+            ],
+        }
+        html = (
+            "<html><head><title>Example topic</title>"
+            '<meta name="description" content="Short topic description"></head>'
+            "<body><div id='app'></div><script>window.data = "
+            + json.dumps(payload)
+            + "; document.currentScript</script></body></html>"
+        )
+        response = Mock()
+        response.status_code = 200
+        response.url = "https://rpgmakerunion.ru/thread/example-options.123"
+        response.text = html
+        response.raise_for_status = Mock()
+        session = Mock()
+        session.get.return_value = response
+
+        page = MODULE.parse_html(session, response.url)
+
+        self.assertIn("Example Options Manager", page["body_text"])
+        self.assertIn("configurable options", page["body_text"])
+        self.assertNotIn("separate question", page["body_text"])
+        self.assertEqual(
+            page["html_diagnostics"]["body_source"],
+            "window.data.messages[0].content",
+        )
+        self.assertEqual(
+            page["html_diagnostics"]["rpgmaker_union_message_count"],
+            2,
+        )
+        links = {entry["url"]: entry for entry in page["outbound_links"]}
+        self.assertIn("https://github.com/example/options.js", links)
+        self.assertIn("https://example.com/reply-download.zip", links)
+        self.assertEqual(MODULE.body_retrieval_status(page), "body_found")
+
+    def test_rpgmaker_union_spa_parser_does_not_run_for_other_hosts(self):
+        payload = {"messages": [{"content": "A sufficiently long body that should not be parsed on another host."}]}
+        raw = "window.data = " + json.dumps(payload) + ";"
+        self.assertIsNone(
+            MODULE.parse_rpgmaker_union_window_data(
+                raw,
+                "https://example.com/thread/123",
+            )
+        )
+
+    def test_rpgmaker_union_spa_parser_ignores_malformed_bootstrap_json(self):
+        self.assertIsNone(
+            MODULE.parse_rpgmaker_union_window_data(
+                "window.data = {not valid json};",
+                "https://rpgmakerunion.ru/thread/example.123",
+            )
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
