@@ -57,6 +57,25 @@ class RussianPluginTaxonomyTests(unittest.TestCase):
             )
         )
 
+    def test_pre_00593_russian_body_keeps_exact_menu_ui_score(self):
+        # PRE-00593 first-post evidence: these Russian terms were present in
+        # the retrieved body and produced the audited 23-point menu_ui result.
+        result = classify_taxonomy_with_evidence(
+            {
+                "title": "Phileas' Options Manager",
+                "body_text": (
+                    "меню опций; полноэкранный режим; переключатель"
+                ),
+            },
+            "plugin",
+        )
+
+        self.assertEqual(result["categories"], ["menu_ui"])
+        self.assertEqual(result["classification_scores"]["menu_ui"], 23)
+        self.assertEqual(result["classification_margin"], 23)
+        self.assertEqual(result["classification_confidence"], "high")
+        self.assertEqual(result["classification_status"], "auto")
+
     def test_unrelated_russian_description_does_not_force_menu_ui(self):
         result = classify_taxonomy_with_evidence(
             {
