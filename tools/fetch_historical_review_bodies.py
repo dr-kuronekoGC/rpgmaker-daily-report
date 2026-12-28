@@ -6,6 +6,7 @@ classification. Output contains short text excerpts and retrieval diagnostics.
 """
 from __future__ import annotations
 
+import html
 import ipaddress
 import json
 import re
@@ -214,6 +215,95 @@ def parse_discourse_json(session: requests.Session, url: str) -> dict | None:
     }
 
 
+
+def parse_rpgmaker_union_window_data(raw_html: str, page_url: str) -> dict | None:
+    """Read public post data embedded in RPG Maker Union's SPA bootstrap JSON.
+
+    The page shell has no post DOM. Its inline window.data object contains a
+    messages array; the first message is the topic's original post.
+    Scripts are parsed as inert JSON and are never executed.
+    """
+    host = (urlparse(page_url).hostname or "").lower()
+    if host != "rpgmakerunion.ru" and not host.endswith(".rpgmakerunion.ru"):
+        return None
+
+    match = re.search(r"window\.data\s*=", raw_html)
+    if not match:
+        return None
+
+    try:
+        data, _ = json.JSONDecoder().raw_decode(raw_html[match.end():].lstrip())
+    except (json.JSONDecodeError, TypeError):
+        return None
+    if not isinstance(data, dict):
+        return None
+
+    messages = data.get("messages")
+    if not isinstance(messages, list) or not messages:
+        return None
+
+    first_message = next(
+        (message for message in messages if isinstance(message, dict) and isinstance(message.get("content"), str)),
+        None,
+    )
+    if first_message is None:
+        return None
+
+    url_pattern = re.compile(
+        r'\[url(?:\s*=\s*["\']?([^"\']+)["\']?)?\](.*?)\[/url\]',
+        re.I | re.S,
+    )
+    links = []
+    seen = set()
+
+    def add_link(target: str, label: str, kind: str) -> None:
+        target = html.unescape(str(target or "").strip())
+        absolute = urljoin(page_url, target)
+        parsed = urlparse(absolute)
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname or absolute in seen:
+            return
+        seen.add(absolute)
+        links.append({
+            "text": clean_text(re.sub(r"\[[^\]]+\]", " ", html.unescape(str(label or ""))))[:160],
+            "url": absolute[:2000],
+            "link_kind": kind,
+        })
+
+    # Keep the first post as classification evidence, but retain material links
+    # from replies too, matching the existing HTML parser's thread-wide link scan.
+    for message in messages:
+        if not isinstance(message, dict):
+            continue
+        content = message.get("content")
+        if not isinstance(content, str):
+            continue
+        for link_match in url_pattern.finditer(content):
+            explicit_url, label = link_match.groups()
+            target = explicit_url or re.sub(r"<[^>]+>", "", label).strip()
+            if not explicit_url and not re.match(r"https?://", target, re.I):
+                continue
+            add_link(target, label, "bbcode_url")
+        for plain_url in re.findall(r"https?://[^\s<>\"']+", content, re.I):
+            add_link(plain_url.rstrip(".,;:!?)]}»"), plain_url, "plain_text_url")
+
+    original_content = first_message.get("content", "")
+    text_content = url_pattern.sub(lambda m: m.group(2) or m.group(1) or "", original_content)
+    text_content = re.sub(r"\[/?(?:b|i|u|s|quote|code|color|size|center|left|right|list|\*|url|attachment)(?:=[^\]]*)?\]", " ", text_content, flags=re.I)
+    text_content = re.sub(r"<[^>]+>", " ", text_content)
+    body = clean_text(html.unescape(text_content))
+    if len(body) < 40:
+        return None
+
+    return {
+        "body_text": body[:MAX_BODY_CHARS],
+        "outbound_links": links[:100],
+        "message_count": len(messages),
+        "original_message_id": first_message.get("id"),
+        "original_author_id": first_message.get("userId"),
+        "body_source": "window.data.messages[0].content",
+    }
+
+
 def parse_html(
     session: requests.Session,
     url: str,
@@ -378,6 +468,21 @@ def parse_html(
                 break
         if len(outbound_links) >= 100:
             break
+    rpgmaker_union_data = parse_rpgmaker_union_window_data(response.text, response.url)
+    if rpgmaker_union_data:
+        # The initial DOM is only an SPA shell; prefer the structured original
+        # post body and merge structured thread links without duplicating URLs.
+        body = rpgmaker_union_data["body_text"]
+        body_node = None
+        body_selector_used = rpgmaker_union_data["body_source"]
+        known_links = {link.get("url") for link in outbound_links}
+        for link in rpgmaker_union_data["outbound_links"]:
+            if link.get("url") not in known_links:
+                outbound_links.append(link)
+                known_links.add(link.get("url"))
+            if len(outbound_links) >= 100:
+                break
+
     if not body:
         body = description
 
@@ -433,6 +538,10 @@ def parse_html(
         ),
         "raw_has_attachment_marker": "attachment" in lower_html,
         "raw_has_download_marker": "download" in lower_html,
+        "rpgmaker_union_window_data_found": bool(rpgmaker_union_data),
+        "rpgmaker_union_message_count": (
+            rpgmaker_union_data.get("message_count") if rpgmaker_union_data else 0
+        ),
     }
 
     return {
