@@ -21,6 +21,19 @@ class ResourceIntentTests(unittest.TestCase):
         self.assertEqual(item["resource_intent"], "not_resource")
         self.assertEqual(item["asset_type"], ASSET_TYPE_OTHER)
 
+    def test_advice_request_in_plugin_section_is_not_a_resource(self):
+        item = build_asset_metadata({
+            "title": "blurry sprites",
+            "category": "プラグイン",
+            "description": (
+                "DragonBonesで作成したスプライトがRPG Makerへの出力後にぼやけます。"
+                "アドバイスいただける方がいれば幸いです。"
+            ),
+            "url": "https://example.com/topic/blurry-sprites",
+        })
+        self.assertEqual(item["resource_intent"], "not_resource")
+        self.assertEqual(item["asset_type"], ASSET_TYPE_OTHER)
+
     def test_clear_showcase_is_not_a_resource(self):
         item = build_asset_metadata({
             "title": "Gameplay video of my game",
