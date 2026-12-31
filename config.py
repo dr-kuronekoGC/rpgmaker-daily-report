@@ -17,7 +17,7 @@ OFFICIAL_INFORMATION_LINKS = (
     ("ツクール開発部 公式X（最新投稿）", "https://x.com/tkool_dev"),
     ("U2U公式X（日本語・最新投稿）", "https://x.com/rpgmakeru2u_jp"),
     ("U2U公式X（英語・最新投稿）", "https://x.com/rpgmakeru2u_en"),
-    ("公式フォーラム", "https://forum.tkool.jp/"),
+    ("RPG MAKER GUILD", "https://guild.rpgmakerofficial.com/"),
     ("公式YouTube", "https://www.youtube.com/@GotchaGotchaGames"),
     ("公式Discord", "https://discord.gg/8TZDDgPked"),
 )
