@@ -363,6 +363,8 @@ def build_asset_metadata(
     asset_type = (
         None
         if is_development_info
+        else ASSET_TYPE_OTHER
+        if resource_intent == "not_resource" and not _is_explicit_game_category(category)
         else detect_asset_type(
             category_for_type,
             title,
