@@ -41,6 +41,7 @@ from asset_metadata_intent import (
     _is_explicit_plugin_category,
     _is_explicit_game_category,
     classify_resource_intent,
+    resource_body_parts,
 )
 
 from classification_scoring import (
@@ -314,12 +315,7 @@ def build_asset_metadata(
 
     # 質問・相談・ニュース等は、タイトル中の
     # "music" や "sound" だけで素材化しない。
-    body_parts = [
-        item.get(field, "")
-        for field in ("description", "body_text", "post_body", "body", "content_text", "content", "text")
-        if isinstance(item.get(field), str) and item.get(field, "").strip()
-    ]
-    description_for_classification = " ".join(body_parts)
+    description_for_classification = " ".join(resource_body_parts(item))
 
     preliminary_intent, _, _ = classify_resource_intent(item)
 
@@ -367,6 +363,8 @@ def build_asset_metadata(
     asset_type = (
         None
         if is_development_info
+        else ASSET_TYPE_OTHER
+        if resource_intent == "not_resource" and not _is_explicit_game_category(category)
         else detect_asset_type(
             category_for_type,
             title,

@@ -5,6 +5,15 @@
 from asset_metadata_engine import _normalize_text
 
 
+def resource_body_parts(item):
+    """Return non-empty resource body fields in the canonical priority order."""
+    return [
+        value.strip()
+        for field in ("description", "body_text", "post_body", "body", "content_text", "content", "text")
+        if isinstance((value := item.get(field)), str) and value.strip()
+    ]
+
+
 # ==========================================
 # Classification guards
 # ==========================================
@@ -241,11 +250,7 @@ def classify_resource_intent(item, detected_category=None):
     if not isinstance(tags, list):
         tags = []
 
-    body_parts = []
-    for field in ("description", "body_text", "post_body", "body", "content_text", "content", "text"):
-        value = item.get(field)
-        if isinstance(value, str) and value.strip():
-            body_parts.append(value.strip())
+    body_parts = resource_body_parts(item)
 
     combined = " ".join(
         [title, category, str(item.get("url") or "")]
@@ -315,6 +320,12 @@ def classify_resource_intent(item, detected_category=None):
         "くれくれ",
         "素材ください",
         "画像ください",
+        "アドバイスいただける方がいれば",
+        "アドバイスをお願いします",
+        "教えていただけますか",
+        "教えてください",
+        "どうすればいい",
+        "どうすればよい",
         "探しています",
         "探してます",
         "求む",
