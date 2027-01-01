@@ -3,6 +3,7 @@ import unittest
 from asset_metadata import (
     ASSET_TYPE_OTHER,
     ASSET_TYPE_PLUGIN,
+    ASSET_TYPE_PLUGIN,
     ASSET_TYPE_GRAPHIC,
     build_asset_metadata,
     classify_resource_intent,
@@ -20,6 +21,22 @@ class ResourceIntentTests(unittest.TestCase):
         })
         self.assertEqual(item["resource_intent"], "not_resource")
         self.assertEqual(item["asset_type"], ASSET_TYPE_OTHER)
+
+    def test_confirmed_pre_00593_plugin_release_remains_a_resource(self):
+        # Exact first-post excerpt retrieved for PRE-00593 from RPG Maker Union.
+        item = build_asset_metadata({
+            "title": "Phileas' Options Manager",
+            "category": "Плагины и скрипты",
+            "body_text": (
+                "Название плагина: Phileas' Options Manager Автор: Phileas "
+                "Версия: 1.5.13 для MZ Описание плагина: Плагин не предоставляет команд. "
+                "Меню опций настраивается с помощью параметров плагина. "
+                "Плагин позволяет добавить неограниченное количество пользовательских опций."
+            ),
+            "url": "https://rpgmakerunion.ru/thread/mz-phileas-options-manager.333",
+        })
+        self.assertEqual(item["resource_intent"], "resource_candidate")
+        self.assertEqual(item["asset_type"], ASSET_TYPE_PLUGIN)
 
     def test_advice_request_in_plugin_section_is_not_a_resource(self):
         item = build_asset_metadata({
