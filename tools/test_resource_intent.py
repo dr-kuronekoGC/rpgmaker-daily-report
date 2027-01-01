@@ -3,7 +3,6 @@ import unittest
 from asset_metadata import (
     ASSET_TYPE_OTHER,
     ASSET_TYPE_PLUGIN,
-    ASSET_TYPE_PLUGIN,
     ASSET_TYPE_GRAPHIC,
     build_asset_metadata,
     classify_resource_intent,
