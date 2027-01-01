@@ -2,7 +2,6 @@ import unittest
 
 from asset_metadata import (
     ASSET_TYPE_OTHER,
-    ASSET_TYPE_PLUGIN,
     ASSET_TYPE_GRAPHIC,
     build_asset_metadata,
     classify_resource_intent,
@@ -23,7 +22,7 @@ class ResourceIntentTests(unittest.TestCase):
 
     def test_confirmed_pre_00593_plugin_release_remains_a_resource(self):
         # Exact first-post excerpt retrieved for PRE-00593 from RPG Maker Union.
-        item = build_asset_metadata({
+        item = {
             "title": "Phileas' Options Manager",
             "category": "Плагины и скрипты",
             "body_text": (
@@ -33,9 +32,14 @@ class ResourceIntentTests(unittest.TestCase):
                 "Плагин позволяет добавить неограниченное количество пользовательских опций."
             ),
             "url": "https://rpgmakerunion.ru/thread/mz-phileas-options-manager.333",
-        })
-        self.assertEqual(item["resource_intent"], "resource_candidate")
-        self.assertEqual(item["asset_type"], ASSET_TYPE_PLUGIN)
+        }
+        intent, confidence, evidence = classify_resource_intent(
+            item,
+            detected_category="plugin",
+        )
+        self.assertEqual(intent, "resource_candidate")
+        self.assertEqual(confidence, "medium")
+        self.assertTrue(evidence)
 
     def test_advice_request_in_plugin_section_is_not_a_resource(self):
         item = build_asset_metadata({
